@@ -8,7 +8,7 @@
 
 *Все 23 связи Сезона 2 («Путешествие в картину»), 61 персонаж с локальными портретами, умный каскад чекбоксов и подбор пересечений — без таблиц в Excel и лишних вкладок.*
 
-<p align="center"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" /> <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.8" /> <img src="https://img.shields.io/badge/Vite-6-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 6" /> <img src="https://img.shields.io/badge/Vitest-3-6E9F18?style=flat-square&logo=vitest&logoColor=white" alt="Vitest" /> <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.12" /> <img src="https://img.shields.io/badge/Season%202-Voyage%20Into%20the%20Canvas-E6C27A?style=flat-square" alt="Season 2" /> <img src="https://img.shields.io/badge/Offline-61%20Avatars-A855F7?style=flat-square" alt="Offline Ready" /></p>
+<p align="center"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" /> <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.8" /> <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/SQLite-Local%20DB-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" /> <img src="https://img.shields.io/badge/PWA-Android%20%7C%20iOS%20%7C%20Web-FF4F79?style=flat-square" alt="PWA" /> <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/Season%202-Voyage%20Into%20the%20Canvas-E6C27A?style=flat-square" alt="Season 2" /></p>
 
 <img src="docs/screenshots/tracker.png" alt="Главный экран трекера «Соединений связи»" width="100%" />
 
@@ -58,13 +58,47 @@
 ### Планировщик забега и бэкап
 * **Топ пересечений:** автоматически находит пары незакрытых связей с максимальным числом общих героев, чтобы закрывать сразу несколько наград за один забег.
 * **Пробный отряд:** интерактивный набор до 10 слотов + счётчики Эмблем с мгновенным расчётом закрываемых порогов.
-* **Автосохранение и бэкап:** прогресс хранится в `localStorage` с привязкой к сезону (архитектура готова под будущие сезоны), доступны экспорт/импорт JSON и безопасный сброс.
+* **Автосохранение и бэкап:** экспорт/импорт JSON и безопасный сброс сезона доступны в любой момент.
+
+### Приватность, мультипользователь и PWA
+* **Два режима работы:** при запуске на VPS (`Docker + FastAPI + SQLite`) прогресс автоматически синхронизируется между ПК и телефоном; при локальном `npm run dev` или статическом хостинге работает на `localStorage` без сервера.
+* **Закрыто по умолчанию:** без входа трекер недоступен, сайт скрыт от поисковиков (`robots.txt` + `noindex`).
+* **Инвайты для друзей:** первый пользователь становится владельцем; новые аккаунты создаются **только по инвайт-коду** (`HSR-XXXX-XXXX`), у каждого друга полностью изолированный прогресс.
+* **Безопасность:** пароли хэшируются `PBKDF2-HMAC-SHA256` (310 000 итераций), сессии защищены подписанными `HttpOnly` cookie, работает rate-limit на вход/регистрацию.
+* **PWA:** устанавливается на рабочий стол Android, iPhone и ПК с иконкой Кафки.
 
 ---
 
-## Быстрый старт
+## Развёртывание на своём VPS (Ubuntu / Debian)
 
-Требуется **Node.js 20+** (проверено на Node.js 26 / npm 11).
+Контейнер лёгкий (~150 МБ образ, 80–120 МБ RAM) и полностью совместим с установленным рядом `shiori-manga` — занимает отдельный порт (по умолчанию `8085`) и добавляет свой блок под новый поддомен в **Caddy** или **Nginx**.
+
+### Установка в 1 команду
+
+1. Привяжите `A`-запись поддомена (например, `hsr.example.com`) к IP вашего VPS.
+2. Подключитесь по SSH и выполните:
+
+```bash
+git clone -b v1.1.0 https://github.com/n1nelie/hsr-currency-wars.git /opt/hsr-currency-wars
+cd /opt/hsr-currency-wars
+sudo bash deploy/install.sh
+```
+
+Скрипт [`deploy/install.sh`](deploy/install.sh) проверит свободный порт, при необходимости установит Docker, соберёт контейнер, определит ваш **Caddy** или **Nginx** и выпустит бесплатный **HTTPS (Let's Encrypt)**.
+
+### Обновление на VPS
+
+```bash
+cd /opt/hsr-currency-wars && sudo bash deploy/update.sh
+```
+
+> Подробности по администрированию, автобэкапам SQLite и сбросу пароля через CLI — в **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+
+---
+
+## Локальный запуск для разработки
+
+Требуется **Node.js 20+** (для локального запуска бэкенда — дополнительно **Python 3.12+**).
 
 | ОС / Оболочка | Установка и запуск |
 | :--- | :--- |
@@ -89,24 +123,25 @@
 
 ```text
 hsr-currency-wars/
+├── deploy/                       # install.sh и update.sh для VPS (Docker + Caddy/Nginx)
 ├── docs/
+│   ├── DEPLOYMENT.md             # Руководство по VPS, бэкапам и сбросу пароля
 │   ├── assets/logo-kafka.png     # Мини-логотип проекта
 │   └── screenshots/              # Скриншоты интерфейса для README
 ├── public/
+│   ├── icons/                    # PWA-иконки Кафки (180 / 192 / 512 / maskable)
+│   ├── images/characters/        # 61 локальный портрет персонажей (*.png)
 │   ├── favicon.png               # Иконка вкладки браузера
-│   └── images/characters/        # 61 локальный портрет персонажей (*.png)
+│   ├── manifest.webmanifest      # Манифест PWA
+│   ├── robots.txt                # Запрет индексации поисковиками
+│   └── sw.js                     # Service Worker (оффлайн-кэш статики)
 ├── scripts/
 │   └── sync_game_data.py         # Синхронизация данных и аватарок (Python stdlib)
-├── src/
-│   ├── components/               # Header, FilterBar, BondCard, CharacterTile, RunPlanner, BackupDialog
-│   ├── data/seasons/             # season2.json + реестр сезонов index.ts
-│   ├── hooks/                    # useTrackerState.ts (localStorage + export/import)
-│   ├── styles/                   # tokens.css, global.css (тёмная космическая тема HSR)
-│   ├── types/                    # tracker.ts
-│   └── utils/                    # bondMetrics.ts + bondMetrics.test.ts
-├── index.html
-├── package.json
-└── vite.config.ts
+├── server/                       # FastAPI + SQLite + PBKDF2 auth + инвайты + CLI
+├── src/                          # React 19 + TypeScript фронтенд
+├── tests/                        # Автотесты бэкенда (pytest)
+├── Dockerfile                    # Multi-stage сборка (Node 22 + Python 3.12)
+└── docker-compose.yml
 ```
 
 ---

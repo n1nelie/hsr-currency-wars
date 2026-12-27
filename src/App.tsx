@@ -1,8 +1,11 @@
 import { useMemo, useState } from 'react';
 import { SEASONS, SEASONS_BY_ID } from './data/seasons';
+import { useAuth } from './hooks/useAuth';
 import { useTrackerState } from './hooks/useTrackerState';
 import type { ActiveTab, BondInfo, CategoryFilter, StatusFilter } from './types/tracker';
 import { getBondCompletion, getSeasonStats, matchesBondSearch } from './utils/bondMetrics';
+import { AccountDialog } from './components/AccountDialog';
+import { AuthScreen } from './components/AuthScreen';
 import { BackupDialog } from './components/BackupDialog';
 import { BondCard } from './components/BondCard';
 import { FilterBar } from './components/FilterBar';
@@ -10,7 +13,10 @@ import { Header } from './components/Header';
 import { RunPlanner } from './components/RunPlanner';
 
 export function App() {
+  const { mode, needsSetup, user, setupOwner, login, register, logout } = useAuth();
+
   const {
+    syncStatus,
     activeSeasonId,
     locale,
     completedMap,
@@ -30,7 +36,7 @@ export function App() {
     resetActiveSeasonProgress,
     exportBackupJson,
     importBackupJson,
-  } = useTrackerState();
+  } = useTrackerState(mode, user);
 
   const season = SEASONS_BY_ID[activeSeasonId] ?? SEASONS[0];
 
@@ -41,6 +47,7 @@ export function App() {
   const [hideCompleted, setHideCompleted] = useState(false);
   const [highlightedBondId, setHighlightedBondId] = useState<number | null>(null);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
 
   const bondsById = useMemo<Record<number, BondInfo>>(
     () => Object.fromEntries(season.bonds.map((b) => [b.id, b])),
@@ -85,6 +92,25 @@ export function App() {
     [filteredBonds],
   );
 
+  if (mode === 'checking') {
+    return (
+      <div className="auth-shell">
+        <div className="auth-loading">Загрузка трекера...</div>
+      </div>
+    );
+  }
+
+  if (mode === 'server' && !user) {
+    return (
+      <AuthScreen
+        needsSetup={needsSetup}
+        onSetupOwner={setupOwner}
+        onLogin={login}
+        onRegister={register}
+      />
+    );
+  }
+
   // Переход к другой связи по клику на её тег в карточке персонажа
   const handleJumpToBond = (bondId: number) => {
     setActiveTab('tracker');
@@ -122,10 +148,13 @@ export function App() {
         stats={stats}
         activeTab={activeTab}
         plannedCount={plannedBondIds.length}
+        user={user}
+        syncStatus={syncStatus}
         onSeasonChange={setActiveSeasonId}
         onLocaleChange={setLocale}
         onTabChange={setActiveTab}
         onOpenBackup={() => setBackupOpen(true)}
+        onOpenAccount={() => setAccountOpen(true)}
       />
 
       {activeTab === 'tracker' ? (
@@ -239,6 +268,15 @@ export function App() {
         onResetSeason={resetActiveSeasonProgress}
         onClose={() => setBackupOpen(false)}
       />
+
+      {user && (
+        <AccountDialog
+          open={accountOpen}
+          user={user}
+          onLogout={logout}
+          onClose={() => setAccountOpen(false)}
+        />
+      )}
     </div>
   );
 }

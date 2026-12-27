@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { apiFetchState, apiSaveState, type AuthUser } from '../api/client';
 import { DEFAULT_SEASON_ID, SEASONS_BY_ID } from '../data/seasons';
+import type { AppMode } from './useAuth';
 import type { BondInfo, Locale, TrackerState } from '../types/tracker';
 import { computeCascadedTaskUpdates } from '../utils/bondMetrics';
 
 const STORAGE_KEY = 'hsr-cw-tracker:v1';
+
+export type SyncStatus = 'local' | 'loading' | 'saving' | 'saved' | 'error';
 
 function createInitialState(): TrackerState {
   return {
@@ -89,20 +93,99 @@ function loadStateFromStorage(): TrackerState {
   }
 }
 
-export function useTrackerState() {
+export function useTrackerState(appMode: AppMode, user: AuthUser | null) {
   const [state, setState] = useState<TrackerState>(() => loadStateFromStorage());
+  const [syncStatus, setSyncStatus] = useState<SyncStatus>('local');
+
+  // Предотвращаем отправку PUT сразу после первичной загрузки с сервера
+  const serverHydratedRef = useRef(false);
+  const skipNextSaveRef = useRef(false);
+  const saveTimerRef = useRef<number | null>(null);
+
   // Запоминаем последний авто-каскад по клику на ранг, чтобы повторный клик сразу откатывал миссклик
   const lastRankCascadeRef = useRef<{ seasonId: string; taskId: string; autoAddedIds: string[] } | null>(
     null,
   );
 
+  // Загрузка состояния при смене режима или пользователя
   useEffect(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Игнорируем ошибку квоты/приватного режима, чтобы не ломать UI
+    if (appMode === 'checking') return;
+
+    if (appMode === 'local') {
+      serverHydratedRef.current = false;
+      setState(loadStateFromStorage());
+      setSyncStatus('local');
+      return;
     }
-  }, [state]);
+
+    // Серверный режим
+    if (!user) {
+      serverHydratedRef.current = false;
+      skipNextSaveRef.current = true;
+      setState(createInitialState());
+      setSyncStatus('loading');
+      return;
+    }
+
+    let cancelled = false;
+    serverHydratedRef.current = false;
+    setSyncStatus('loading');
+
+    apiFetchState()
+      .then((res) => {
+        if (cancelled) return;
+        const remote = res.state ? sanitizeState(res.state) : null;
+        skipNextSaveRef.current = true;
+        setState(remote ?? createInitialState());
+        serverHydratedRef.current = true;
+        setSyncStatus('saved');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        serverHydratedRef.current = true;
+        setSyncStatus('error');
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [appMode, user?.id]);
+
+  // Сохранение состояния (в localStorage или на сервер с debounce 350 мс)
+  useEffect(() => {
+    if (appMode === 'local') {
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Игнорируем ошибку квоты/приватного режима
+      }
+      return;
+    }
+
+    if (appMode !== 'server' || !user || !serverHydratedRef.current) return;
+
+    if (skipNextSaveRef.current) {
+      skipNextSaveRef.current = false;
+      return;
+    }
+
+    setSyncStatus('saving');
+    if (saveTimerRef.current !== null) {
+      window.clearTimeout(saveTimerRef.current);
+    }
+
+    saveTimerRef.current = window.setTimeout(() => {
+      apiSaveState(state)
+        .then(() => setSyncStatus('saved'))
+        .catch(() => setSyncStatus('error'));
+    }, 350);
+
+    return () => {
+      if (saveTimerRef.current !== null) {
+        window.clearTimeout(saveTimerRef.current);
+      }
+    };
+  }, [state, appMode, user]);
 
   const activeSeasonId = state.activeSeasonId;
   const completedMap = state.completedTasks[activeSeasonId] ?? {};
@@ -126,8 +209,6 @@ export function useTrackerState() {
       const clicked = bond.tasks.find((t) => t.id === taskId);
       const { updates, autoAddedIds } = computeCascadedTaskUpdates(bond, taskId, seasonMap);
 
-      // Если пользователь мисскликнул по чекбоксу ранга (который только что авто-включил пороги)
-      // и тут же снял его обратно — откатываем ровно те пороги, что добавились этим мисскликом
       const lastRank = lastRankCascadeRef.current;
       if (
         clicked?.kind === 'rank' &&
@@ -217,7 +298,6 @@ export function useTrackerState() {
           },
         };
       }
-      // Максимум 10 слотов (4 на поле + 6 в запасе)
       if (current.length >= 10) return prev;
       return {
         ...prev,
@@ -301,6 +381,7 @@ export function useTrackerState() {
 
   return {
     state,
+    syncStatus,
     activeSeasonId,
     locale: state.locale,
     completedMap,

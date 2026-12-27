@@ -1,12 +1,18 @@
 import {
   Award,
   CheckCircle2,
+  Cloud,
+  CloudOff,
   Compass,
+  Crown,
   DatabaseBackup,
   Languages,
   LayoutGrid,
-  Sparkles,
+  Loader2,
+  User,
 } from 'lucide-react';
+import type { AuthUser } from '../api/client';
+import type { SyncStatus } from '../hooks/useTrackerState';
 import type { ActiveTab, Locale, SeasonData, SeasonStats } from '../types/tracker';
 
 interface HeaderProps {
@@ -16,10 +22,13 @@ interface HeaderProps {
   stats: SeasonStats;
   activeTab: ActiveTab;
   plannedCount: number;
+  user: AuthUser | null;
+  syncStatus: SyncStatus;
   onSeasonChange: (seasonId: string) => void;
   onLocaleChange: (locale: Locale) => void;
   onTabChange: (tab: ActiveTab) => void;
   onOpenBackup: () => void;
+  onOpenAccount: () => void;
 }
 
 export function Header({
@@ -29,17 +38,20 @@ export function Header({
   stats,
   activeTab,
   plannedCount,
+  user,
+  syncStatus,
   onSeasonChange,
   onLocaleChange,
   onTabChange,
   onOpenBackup,
+  onOpenAccount,
 }: HeaderProps) {
   return (
     <header className="app-header">
       <div className="header-top">
         <div className="brand-block">
-          <div className="brand-emblem" aria-hidden="true">
-            <Sparkles size={20} />
+          <div className="brand-emblem">
+            <img src="./favicon.png" alt="" className="brand-logo-img" width={40} height={40} />
           </div>
           <div>
             <h1 className="brand-title">Валютные войны — Трекер «Соединений связи»</h1>
@@ -61,6 +73,30 @@ export function Header({
               ) : (
                 <span className="season-badge">
                   Сезон {season.seasonNumber}: {season.name[locale]}
+                </span>
+              )}
+
+              {user && syncStatus !== 'local' && (
+                <span
+                  className={`sync-pill sync-${syncStatus}`}
+                  title="Синхронизация прогресса с сервером"
+                >
+                  {syncStatus === 'saving' || syncStatus === 'loading' ? (
+                    <>
+                      <Loader2 size={12} className="spin" />
+                      <span>Синхронизация...</span>
+                    </>
+                  ) : syncStatus === 'error' ? (
+                    <>
+                      <CloudOff size={12} />
+                      <span>Ошибка синхр.</span>
+                    </>
+                  ) : (
+                    <>
+                      <Cloud size={12} />
+                      <span>Синхронизировано</span>
+                    </>
+                  )}
                 </span>
               )}
             </p>
@@ -116,6 +152,13 @@ export function Header({
             <DatabaseBackup size={15} />
             <span>Бэкап</span>
           </button>
+
+          {user && (
+            <button type="button" className="icon-btn primary" onClick={onOpenAccount}>
+              {user.isAdmin ? <Crown size={15} /> : <User size={15} />}
+              <span>{user.username}</span>
+            </button>
+          )}
         </div>
       </div>
 
