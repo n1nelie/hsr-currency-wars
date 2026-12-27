@@ -4,11 +4,11 @@
 
 # HSR Currency Wars Tracker
 
-**Персональный оффлайн-трекер «Соединений связи» и планировщик забегов для режима «Валютные войны» в Honkai: Star Rail**
+**Персональный self-hosted и оффлайн-трекер «Соединений связи» и планировщик забегов для режима «Валютные войны» в Honkai: Star Rail**
 
-*Все 23 связи Сезона 2 («Путешествие в картину»), 61 персонаж с локальными портретами, умный каскад чекбоксов и подбор пересечений — без таблиц в Excel и лишних вкладок.*
+*Все 23 связи Сезона 2 («Путешествие в картину»), 61 персонаж с локальными портретами, умный каскад чекбоксов, подбор пересечений, синхронизация между ПК и телефоном, пригласительные ссылки и PWA — без таблиц в Excel и лишних вкладок.*
 
-<p align="center"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" /> <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.8" /> <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/SQLite-Local%20DB-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" /> <img src="https://img.shields.io/badge/PWA-Android%20%7C%20iOS%20%7C%20Web-FF4F79?style=flat-square" alt="PWA" /> <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" /> <img src="https://img.shields.io/badge/Season%202-Voyage%20Into%20the%20Canvas-E6C27A?style=flat-square" alt="Season 2" /></p>
+<p align="center"><img src="https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" /> <img src="https://img.shields.io/badge/TypeScript-5.8-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript 5.8" /> <img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi&logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/SQLite-Local%20DB-003B57?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite" /> <img src="https://img.shields.io/badge/PWA-Android%20%7C%20iOS%20%7C%20Web-FF4F79?style=flat-square" alt="PWA" /> <img src="https://img.shields.io/badge/Docker-Ready-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" /> <img src="docs/assets/badge-season2.svg" alt="Season 2: Voyage Into the Canvas" /></p>
 
 <img src="docs/screenshots/tracker.png" alt="Главный экран трекера «Соединений связи»" width="100%" />
 
@@ -20,7 +20,7 @@
 
 В режиме **«Валютные войны»** раздел **«Соединения связи» (Bond Link)** требует активировать десятки порогов связей и отдельно закрывать их на ранге **«Мастер инвестиций и выше»**. В игре неудобно одновременно держать в голове, какие связи ещё не закрыты, какие персонажи принадлежат каждой связи, кто стоит 1–2 монеты на раннем этапе и какие две связи пересекаются по героям.
 
-**HSR Currency Wars Tracker** собирает всё на одном экране: можно открыть рядом с игрой (или на втором мониторе), в один клик отмечать закрытые пороги и сразу подбирать оптимальные связки на следующий забег.
+**HSR Currency Wars Tracker** собирает всё на одном экране: можно открыть рядом с игрой на ПК, на втором мониторе или с телефона как PWA, в один клик отмечать закрытые пороги и сразу подбирать оптимальные связки на следующий забег.
 
 ---
 
@@ -50,7 +50,7 @@
 * **Цветовые статусы прогресса:** кнопка `✓ X/3` наглядно показывает состояние связи — нейтральный (`0/3`), янтарный (в процессе), аметистовый (все пороги готовы, остался только ранг) и изумрудно-зелёный (закрыто полностью).
 
 ### Персонажи, Эмблемы и поиск
-* **61 локальный портрет:** аватарки хранятся прямо в `public/images/characters/` — интерфейс открывается мгновенно и работает полностью оффлайн.
+* **61 локальный портрет:** аватарки хранятся прямо в `public/images/characters/` — интерфейс открывается мгновенно и не зависит от внешних CDN.
 * **Вся информация на карточке:** стоимость в монетах (`1–5` с цветовой рамкой редкости), позиция (`Поле` / `Вне поля` / `Поле / Вне`) и кликабельные теги остальных связей героя.
 * **Подсветка требований с Эмблемами:** помечает пороги, недостижимые без Эмблемы (`8✦`, `10✦`), и предупреждает, если для закрытия нужен полный состав пула или Эмблема.
 * **Двуязычный поиск и фильтры:** поиск понимает одновременно официальные русские и английские названия связей и персонажей; есть переключатель `RU / EN`, фильтр **«Без ранга»** и **«Скрыть закрытые»**.
@@ -60,39 +60,42 @@
 * **Пробный отряд:** интерактивный набор до 10 слотов + счётчики Эмблем с мгновенным расчётом закрываемых порогов.
 * **Автосохранение и бэкап:** экспорт/импорт JSON и безопасный сброс сезона доступны в любой момент.
 
-### Приватность, мультипользователь и PWA
-* **Два режима работы:** при запуске на VPS (`Docker + FastAPI + SQLite`) прогресс автоматически синхронизируется между ПК и телефоном; при локальном `npm run dev` или статическом хостинге работает на `localStorage` без сервера.
-* **Закрыто по умолчанию:** без входа трекер недоступен, сайт скрыт от поисковиков (`robots.txt` + `noindex`).
-* **Инвайты и ссылки для друзей:** первый пользователь становится владельцем; новые аккаунты создаются **только по инвайт-коду** (`HSR-XXXX-XXXX`) или **пригласительной ссылке** (`/?invite=...`), у каждого друга полностью изолированный прогресс.
-* **Безопасность и восстановление:** пароли хэшируются `PBKDF2-HMAC-SHA256` (310 000 итераций), сессии защищены подписанными `HttpOnly` cookie, работает rate-limit по IP и логину, `CSP` и `Cache-Control: no-store` для API; при регистрации каждому пользователю выдаётся **резервный код восстановления пароля** (`REC-XXXX-XXXX-XXXX`), который можно посмотреть или обновить в разделе аккаунта.
+### Self-hosted VPS, приватность, друзья и PWA
+* **Два режима работы:** при развёртывании на VPS (`Docker + FastAPI + SQLite`) прогресс автоматически синхронизируется между ПК и телефоном; при локальном `npm run dev` или статическом хостинге работает на `localStorage` без сервера.
+* **Закрыто по умолчанию:** без авторизации трекер недоступен, сайт скрыт от поисковиков (`robots.txt` + `noindex`).
+* **Приглашения по ссылке и коду:** первый пользователь становится владельцем; новые аккаунты создаются **только по пригласительной ссылке** (`/?invite=HSR-XXXX-XXXX`) или инвайт-коду, у каждого друга полностью изолированный прогресс.
+* **Восстановление пароля и безопасность:** пароли хэшируются `PBKDF2-HMAC-SHA256` (310 000 итераций), сессии защищены подписанными `HttpOnly`/`Secure` cookie, работает rate-limit по IP и логину, `CSP` и `Cache-Control: no-store` для API; при регистрации каждому пользователю выдаётся **резервный код восстановления пароля** (`REC-XXXX-XXXX-XXXX`), который можно посмотреть или перевыпустить в разделе «Аккаунт».
 * **PWA:** устанавливается на рабочий стол Android, iPhone и ПК с иконкой Кафки.
 
 ---
 
 ## Развёртывание на своём VPS (Ubuntu / Debian)
 
-Контейнер лёгкий (~150 МБ образ, 80–120 МБ RAM) и полностью совместим с установленным рядом `shiori-manga` — занимает отдельный порт (по умолчанию `8085`) и добавляет свой блок под новый поддомен в **Caddy** или **Nginx**.
+Контейнер лёгкий (~150 МБ образ, ~80–120 МБ RAM), слушает только `127.0.0.1:8085` и мирно уживается с другими сервисами на том же сервере (отдельный порт и блок поддомена в **Caddy** или **Nginx**).
 
-### Установка в 1 команду
+### 1. Первичная установка в 1 команду
 
-1. Привяжите `A`-запись поддомена (например, `hsr.example.com`) к IP вашего VPS.
+1. Создайте `A`-запись поддомена (например, `hsr.example.com`) на IP вашего VPS.
 2. Подключитесь по SSH и выполните:
 
 ```bash
-git clone -b v1.1.1 https://github.com/n1nelie/hsr-currency-wars.git /opt/hsr-currency-wars
+git clone https://github.com/n1nelie/hsr-currency-wars.git /opt/hsr-currency-wars
 cd /opt/hsr-currency-wars
 sudo bash deploy/install.sh
 ```
 
-Скрипт [`deploy/install.sh`](deploy/install.sh) проверит свободный порт, при необходимости установит Docker, соберёт контейнер, определит ваш **Caddy** или **Nginx** и выпустит бесплатный **HTTPS (Let's Encrypt)**.
+Скрипт [`deploy/install.sh`](deploy/install.sh) проверит домен и свободный порт, при необходимости установит Docker, соберёт контейнер, определит запущенный **Caddy** или **Nginx**, добавит конфиг для поддомена и выпустит бесплатный **HTTPS (Let's Encrypt)**.
 
-### Обновление на VPS
+### 2. Обновление без потери пользователей и отметок
 
 ```bash
-cd /opt/hsr-currency-wars && sudo bash deploy/update.sh
+cd /opt/hsr-currency-wars
+sudo bash deploy/update.sh
 ```
 
-> Подробности по администрированию, автобэкапам SQLite и сбросу пароля через CLI — в **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+База `data/tracker.db` хранится вне контейнера. Перед каждым обновлением `deploy/update.sh` автоматически создаёт её резервную копию в `backups/`, подтягивает свежий код, пересобирает контейнер и проверяет `/api/health`.
+
+> Подробное руководство по VPS, переходу с тестовых веток, пригласительным ссылкам, резервным кодам, безопасности, сбросу тестовой БД и частым проблемам — в **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
 
 ---
 
@@ -111,10 +114,11 @@ cd /opt/hsr-currency-wars && sudo bash deploy/update.sh
 
 | Команда | Что делает |
 | :--- | :--- |
-| `npm run dev` | Запуск локального сервера Vite с HMR |
+| `npm run dev` | Запуск локального сервера Vite с HMR (локальный режим `localStorage`) |
 | `npm run test` | Запуск юнит-тестов Vitest (целостность данных, каскад, эмблемы, пересечения) |
-| `npm run build` | Проверка типов (`tsc -b`) и сборка статики в `dist/` (`base: './'` — готово под GitHub Pages) |
+| `npm run build` | Проверка типов (`tsc -b`) и сборка статики в `dist/` |
 | `npm run preview` | Предпросмотр собранного production-бандла |
+| `python -m pytest -v` | Запуск автотестов FastAPI-бэкенда (`tests/test_server.py`) |
 | `npm run sync-data` | Обновление `season2.json` и аватарок через Python 3.12+ (только stdlib) |
 
 ---
@@ -125,8 +129,8 @@ cd /opt/hsr-currency-wars && sudo bash deploy/update.sh
 hsr-currency-wars/
 ├── deploy/                       # install.sh и update.sh для VPS (Docker + Caddy/Nginx)
 ├── docs/
-│   ├── DEPLOYMENT.md             # Руководство по VPS, бэкапам и сбросу пароля
-│   ├── assets/logo-kafka.png     # Мини-логотип проекта
+│   ├── DEPLOYMENT.md             # Полное руководство по VPS, безопасности, бэкапам и CLI
+│   ├── assets/                   # Логотип Кафки и локальный SVG-бейдж Сезона 2
 │   └── screenshots/              # Скриншоты интерфейса для README
 ├── public/
 │   ├── icons/                    # PWA-иконки Кафки (180 / 192 / 512 / maskable)
@@ -134,10 +138,10 @@ hsr-currency-wars/
 │   ├── favicon.png               # Иконка вкладки браузера
 │   ├── manifest.webmanifest      # Манифест PWA
 │   ├── robots.txt                # Запрет индексации поисковиками
-│   └── sw.js                     # Service Worker (оффлайн-кэш статики)
+│   └── sw.js                     # Service Worker (оффлайн-кэш статики, без /api/)
 ├── scripts/
 │   └── sync_game_data.py         # Синхронизация данных и аватарок (Python stdlib)
-├── server/                       # FastAPI + SQLite + PBKDF2 auth + инвайты + CLI
+├── server/                       # FastAPI + SQLite + PBKDF2 + инвайты + резервные коды + CLI
 ├── src/                          # React 19 + TypeScript фронтенд
 ├── tests/                        # Автотесты бэкенда (pytest)
 ├── Dockerfile                    # Multi-stage сборка (Node 22 + Python 3.12)

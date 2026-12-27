@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ==============================================================================
 # HSR Currency Wars Tracker — Автоматическая установка на VPS (Ubuntu / Debian)
-# Совместима с установленным рядом shiori-manga (разные поддомены и порты).
+# Совместима с другими сервисами на том же VPS (отдельный порт и блок поддомена).
 # Использование:
 #   sudo bash deploy/install.sh
 #   sudo bash deploy/install.sh --domain hsr.example.com --port 8085 --proxy auto
@@ -93,10 +93,17 @@ detect_proxy() {
 echo -e "\n${BOLD}=== Установка HSR Currency Wars Tracker ===${NC}"
 echo -e "Папка проекта: ${BOLD}${APP_DIR}${NC}\n"
 
-# 1. Запрос поддомена
+# 1. Запрос поддомена и защита от невидимых/непечатаемых символов из буфера
 if [[ -z "${DOMAIN}" ]]; then
   read -r -p "Введите поддомен (например, hsr.example.com, или Enter для запуска без домена): " DOMAIN
-  DOMAIN="$(echo "${DOMAIN}" | tr -d '[:space:]' | sed 's|^https\?://||; s|/.*$||')"
+fi
+
+if [[ -n "${DOMAIN}" ]]; then
+  DOMAIN="$(printf '%s' "${DOMAIN}" | sed 's|^https\?://||; s|/.*$||' | tr -cd 'A-Za-z0-9.-' | tr '[:upper:]' '[:lower:]')"
+  if ! [[ "${DOMAIN}" =~ ^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$ ]]; then
+    err "Некорректное имя домена: '${DOMAIN}'. Ожидается домен вида hsr.example.com."
+    exit 1
+  fi
 fi
 
 # 2. Выбор локального порта
@@ -232,9 +239,12 @@ if [[ "${PROXY_MODE}" == "caddy" ]]; then
   mkdir -p /etc/caddy
   touch /etc/caddy/Caddyfile
 
+  CADDY_BACKUP=""
   if grep -qE "^[[:space:]]*${DOMAIN}[[:space:]]*\{" /etc/caddy/Caddyfile; then
     warn "Блок для ${DOMAIN} уже есть в /etc/caddy/Caddyfile — пропускаю добавление."
   else
+    CADDY_BACKUP="$(mktemp)"
+    cp /etc/caddy/Caddyfile "${CADDY_BACKUP}"
     info "Добавляю ${DOMAIN} в /etc/caddy/Caddyfile..."
     cat >> /etc/caddy/Caddyfile <<EOF
 
@@ -246,7 +256,17 @@ ${DOMAIN} {
 EOF
   fi
 
-  caddy validate --config /etc/caddy/Caddyfile >/dev/null
+  if ! caddy validate --config /etc/caddy/Caddyfile >/dev/null; then
+    if [[ -n "${CADDY_BACKUP}" && -f "${CADDY_BACKUP}" ]]; then
+      cp "${CADDY_BACKUP}" /etc/caddy/Caddyfile
+      rm -f "${CADDY_BACKUP}"
+      warn "Восстановил исходный /etc/caddy/Caddyfile из-за ошибки валидации."
+    fi
+    err "Проверка /etc/caddy/Caddyfile не прошла. Исправьте конфиг и повторите."
+    exit 1
+  fi
+  [[ -n "${CADDY_BACKUP}" ]] && rm -f "${CADDY_BACKUP}"
+
   systemctl enable --now caddy
   systemctl reload caddy
   ok "Caddy настроен! HTTPS-сертификат для ${DOMAIN} выпустится автоматически."
