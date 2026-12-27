@@ -1,12 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Copy, Crown, KeyRound, LogOut, Plus, Trash2, Users, X } from 'lucide-react';
+import {
+  Copy,
+  Crown,
+  Eye,
+  EyeOff,
+  KeyRound,
+  Link2,
+  LogOut,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Trash2,
+  Users,
+  X,
+} from 'lucide-react';
 import {
   ApiError,
   apiChangePassword,
   apiCreateInvite,
   apiDeleteUser,
+  apiGetRecoveryCode,
   apiListInvites,
   apiListUsers,
+  apiRegenerateRecoveryCode,
   apiRevokeInvite,
   type AdminUserRecord,
   type AuthUser,
@@ -20,6 +36,14 @@ interface AccountDialogProps {
   onClose: () => void;
 }
 
+function buildInviteUrl(code: string): string {
+  const url = new URL(window.location.href);
+  url.search = '';
+  url.hash = '';
+  url.searchParams.set('invite', code);
+  return url.toString();
+}
+
 export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -27,12 +51,32 @@ export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogPr
   const [newPassword, setNewPassword] = useState('');
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
+  // Резервный код восстановления
+  const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
+  const [recoveryDecryptable, setRecoveryDecryptable] = useState(true);
+  const [recoveryVisible, setRecoveryVisible] = useState(false);
+  const [recoveryLoading, setRecoveryLoading] = useState(false);
+  const [confirmRegen, setConfirmRegen] = useState(false);
+
   // Админ-панель: инвайты и пользователи
   const [invites, setInvites] = useState<InviteRecord[]>([]);
   const [users, setUsers] = useState<AdminUserRecord[]>([]);
   const [inviteNote, setInviteNote] = useState('');
   const [inviteMaxUses, setInviteMaxUses] = useState(1);
   const [inviteDays, setInviteDays] = useState(7);
+
+  const loadRecoveryCode = useCallback(async () => {
+    setRecoveryLoading(true);
+    try {
+      const res = await apiGetRecoveryCode();
+      setRecoveryCode(res.recoveryCode);
+      setRecoveryDecryptable(res.decryptable);
+    } catch {
+      setRecoveryCode(null);
+    } finally {
+      setRecoveryLoading(false);
+    }
+  }, []);
 
   const loadAdminData = useCallback(async () => {
     if (!user.isAdmin) return;
@@ -53,12 +97,15 @@ export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogPr
       setFeedback(null);
       setCurrentPassword('');
       setNewPassword('');
+      setRecoveryVisible(false);
+      setConfirmRegen(false);
       el.showModal();
+      void loadRecoveryCode();
       void loadAdminData();
     } else if (!open && el.open) {
       el.close();
     }
-  }, [open, loadAdminData]);
+  }, [open, loadRecoveryCode, loadAdminData]);
 
   // Фоллбэк click-outside для браузеров без closedby="any"
   useEffect(() => {
@@ -106,6 +153,39 @@ export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogPr
     }
   };
 
+  const handleCopyRecoveryCode = async () => {
+    if (!recoveryCode) return;
+    try {
+      await navigator.clipboard.writeText(recoveryCode);
+      setFeedback({ kind: 'ok', text: 'Резервный код скопирован в буфер.' });
+    } catch {
+      setFeedback({ kind: 'err', text: 'Не удалось скопировать резервный код.' });
+    }
+  };
+
+  const handleRegenerateRecoveryCode = async () => {
+    setFeedback(null);
+    setRecoveryLoading(true);
+    try {
+      const res = await apiRegenerateRecoveryCode();
+      setRecoveryCode(res.recoveryCode);
+      setRecoveryDecryptable(res.decryptable);
+      setRecoveryVisible(true);
+      setConfirmRegen(false);
+      setFeedback({
+        kind: 'ok',
+        text: 'Выпущен новый резервный код. Предыдущий код больше не действует.',
+      });
+    } catch (err) {
+      setFeedback({
+        kind: 'err',
+        text: err instanceof ApiError ? err.message : 'Не удалось обновить резервный код.',
+      });
+    } finally {
+      setRecoveryLoading(false);
+    }
+  };
+
   const handleCreateInvite = async (e: React.FormEvent) => {
     e.preventDefault();
     setFeedback(null);
@@ -117,7 +197,10 @@ export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogPr
       });
       setInviteNote('');
       setInvites((prev) => [res.invite, ...prev]);
-      setFeedback({ kind: 'ok', text: `Инвайт-код ${res.invite.code} создан.` });
+      setFeedback({
+        kind: 'ok',
+        text: `Инвайт ${res.invite.code} создан — скопируйте ссылку или код ниже.`,
+      });
     } catch (err) {
       setFeedback({
         kind: 'err',
@@ -126,10 +209,19 @@ export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogPr
     }
   };
 
-  const handleCopyInvite = async (code: string) => {
+  const handleCopyInviteLink = async (code: string) => {
+    try {
+      await navigator.clipboard.writeText(buildInviteUrl(code));
+      setFeedback({ kind: 'ok', text: `Ссылка-приглашение для ${code} скопирована в буфер.` });
+    } catch {
+      setFeedback({ kind: 'err', text: 'Не удалось скопировать ссылку.' });
+    }
+  };
+
+  const handleCopyInviteCode = async (code: string) => {
     try {
       await navigator.clipboard.writeText(code);
-      setFeedback({ kind: 'ok', text: `Инвайт ${code} скопирован в буфер.` });
+      setFeedback({ kind: 'ok', text: `Инвайт-код ${code} скопирован в буфер.` });
     } catch {
       setFeedback({ kind: 'err', text: 'Не удалось скопировать код.' });
     }
@@ -228,12 +320,99 @@ export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogPr
           </form>
         </section>
 
+        <section className="dialog-section">
+          <h2>
+            <ShieldCheck size={15} style={{ verticalAlign: '-2px', marginInlineEnd: '0.35rem' }} />
+            Резервный код для сброса пароля
+          </h2>
+          <p className="panel-hint">
+            Если забудете пароль, введите этот код на экране входа — пароль сбросится, а код автоматически обновится.
+          </p>
+
+          {recoveryLoading ? (
+            <div className="panel-hint">Загрузка резервного кода...</div>
+          ) : !recoveryDecryptable ? (
+            <div className="dialog-row">
+              <span className="panel-hint">
+                Текущий код недоступен для просмотра (изменился ключ шифрования сервера).
+              </span>
+              <button
+                type="button"
+                className="icon-btn primary"
+                onClick={() => void handleRegenerateRecoveryCode()}
+              >
+                <RefreshCw size={14} />
+                <span>Выпустить новый код</span>
+              </button>
+            </div>
+          ) : (
+            <>
+              <div className="recovery-code-box">
+                <code className="recovery-code-value">
+                  {recoveryVisible && recoveryCode ? recoveryCode : 'REC-••••-••••-••••'}
+                </code>
+                <div className="dialog-row">
+                  <button
+                    type="button"
+                    className="mini-action-btn"
+                    onClick={() => setRecoveryVisible((v) => !v)}
+                    disabled={!recoveryCode}
+                  >
+                    {recoveryVisible ? <EyeOff size={12} /> : <Eye size={12} />}
+                    <span>{recoveryVisible ? 'Скрыть' : 'Показать'}</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="mini-action-btn"
+                    onClick={() => void handleCopyRecoveryCode()}
+                    disabled={!recoveryCode}
+                  >
+                    <Copy size={12} />
+                    <span>Копировать</span>
+                  </button>
+                  {!confirmRegen && (
+                    <button
+                      type="button"
+                      className="mini-action-btn"
+                      onClick={() => setConfirmRegen(true)}
+                      title="Перевыпустить резервный код"
+                    >
+                      <RefreshCw size={12} />
+                      <span>Обновить</span>
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {confirmRegen && (
+                <div className="dialog-row" role="alert">
+                  <span className="panel-hint">Старый резервный код перестанет работать. Выпустить новый?</span>
+                  <button
+                    type="button"
+                    className="mini-action-btn"
+                    onClick={() => setConfirmRegen(false)}
+                  >
+                    Отмена
+                  </button>
+                  <button
+                    type="button"
+                    className="mini-action-btn active-gold"
+                    onClick={() => void handleRegenerateRecoveryCode()}
+                  >
+                    Да, обновить
+                  </button>
+                </div>
+              )}
+            </>
+          )}
+        </section>
+
         {user.isAdmin && (
           <>
             <section className="dialog-section">
-              <h2>Инвайт-коды для друзей</h2>
+              <h2>Приглашения для друзей</h2>
               <p className="panel-hint">
-                Без действующего инвайт-кода регистрация на сервере закрыта.
+                Регистрация закрыта без инвайта. Поделитесь готовой ссылкой или самим кодом.
               </p>
               <form className="inline-form" onSubmit={handleCreateInvite}>
                 <input
@@ -299,12 +478,21 @@ export function AccountDialog({ open, user, onLogout, onClose }: AccountDialogPr
                             <>
                               <button
                                 type="button"
+                                className="mini-action-btn active-gold"
+                                onClick={() => void handleCopyInviteLink(inv.code)}
+                                title="Скопировать ссылку-приглашение"
+                              >
+                                <Link2 size={12} />
+                                <span>Ссылка</span>
+                              </button>
+                              <button
+                                type="button"
                                 className="mini-action-btn"
-                                onClick={() => void handleCopyInvite(inv.code)}
-                                title="Скопировать инвайт-код"
+                                onClick={() => void handleCopyInviteCode(inv.code)}
+                                title="Скопировать только инвайт-код"
                               >
                                 <Copy size={12} />
-                                <span>Копировать</span>
+                                <span>Код</span>
                               </button>
                               <button
                                 type="button"

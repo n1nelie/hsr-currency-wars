@@ -1283,6 +1283,12 @@ dialog.cw-dialog::backdrop {
   border: 1px solid rgba(248, 113, 113, 0.35);
 }
 
+.dialog-msg.info {
+  background: var(--accent-gold-bg);
+  color: var(--accent-gold-strong);
+  border: 1px solid var(--border-gold);
+}
+
 .dialog-footer {
   display: flex;
   justify-content: flex-end;
@@ -1460,6 +1466,83 @@ dialog.cw-dialog-wide {
   padding: 0.14rem 0.45rem;
   border-radius: 5px;
   border: 1px solid var(--border-gold);
+}
+
+.password-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-input-wrap > .text-input {
+  padding-inline-end: 2.3rem;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  display: grid;
+  place-items: center;
+  inline-size: 1.8rem;
+  block-size: 1.8rem;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.password-toggle-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.auth-footer-links {
+  display: flex;
+  justify-content: center;
+  padding-block-start: 0.15rem;
+}
+
+.auth-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  padding: 0.25rem 0.4rem;
+  border-radius: var(--radius-sm);
+}
+
+.auth-link-btn:hover {
+  color: var(--accent-gold-strong);
+}
+
+.recovery-code-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-input);
+  border: 1px solid var(--border-gold);
+}
+
+.recovery-code-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--accent-gold-strong);
+  user-select: all;
+}
+
+.mini-action-btn.active-gold {
+  border-color: var(--border-gold);
+  background: var(--accent-gold-bg);
+  color: var(--accent-gold-strong);
 }
 
 @media (max-width: 640px) {

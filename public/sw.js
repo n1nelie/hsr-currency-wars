@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hsr-cw-tracker-static-v1';
+const CACHE_NAME = 'hsr-cw-tracker-static-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

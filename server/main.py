@@ -13,9 +13,14 @@ from .config import Settings, load_settings
 from .db import Database
 from .security import (
     RateLimiter,
+    decrypt_secret,
+    encrypt_secret,
+    generate_recovery_code,
     generate_session_token,
     hash_password,
+    normalize_recovery_code,
     sign_session_cookie,
+    verify_dummy_secret,
     verify_password,
     verify_session_cookie,
 )
@@ -40,6 +45,12 @@ class ChangePasswordPayload(BaseModel):
     newPassword: str = Field(min_length=6, max_length=128)
 
 
+class ResetPasswordPayload(BaseModel):
+    username: str = Field(min_length=3, max_length=32)
+    recoveryCode: str = Field(min_length=8, max_length=64)
+    newPassword: str = Field(min_length=6, max_length=128)
+
+
 class CreateInvitePayload(BaseModel):
     maxUses: int = Field(default=1, ge=1, le=50)
     expiresInDays: int | None = Field(default=7, ge=1, le=365)
@@ -61,9 +72,16 @@ def _validate_username(username: str) -> str:
 
 
 def _client_ip(request: Request) -> str:
+    # X-Real-IP выставляется локальным Nginx; иначе берём правый элемент X-Forwarded-For,
+    # который добавляет доверенный reverse-proxy (защита от подмены заголовка клиентом)
+    real_ip = request.headers.get("x-real-ip")
+    if real_ip and real_ip.strip():
+        return real_ip.strip()
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
-        return forwarded.split(",")[0].strip()
+        parts = [p.strip() for p in forwarded.split(",") if p.strip()]
+        if parts:
+            return parts[-1]
     return request.client.host if request.client else "unknown"
 
 
@@ -90,7 +108,29 @@ def create_app(
         response.headers.setdefault("X-Frame-Options", "DENY")
         response.headers.setdefault("Referrer-Policy", "same-origin")
         response.headers.setdefault("X-Robots-Tag", "noindex, nofollow")
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; "
+            "script-src 'self'; "
+            "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+            "font-src 'self' https://fonts.gstatic.com; "
+            "img-src 'self' data:; "
+            "connect-src 'self'; "
+            "manifest-src 'self'; "
+            "worker-src 'self'; "
+            "base-uri 'self'; "
+            "form-action 'self'; "
+            "frame-ancestors 'none'",
+        )
+        if request.url.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
         return response
+
+    def _issue_recovery_code() -> tuple[str, str, str]:
+        plain = generate_recovery_code()
+        code_hash = hash_password(normalize_recovery_code(plain))
+        code_enc = encrypt_secret(plain, settings.secret_key)
+        return plain, code_hash, code_enc
 
     def _set_session_cookie(response: Response, user_id: int) -> None:
         raw_token, token_hash = generate_session_token()
@@ -150,25 +190,35 @@ def create_app(
     def setup_owner(payload: SetupOrLoginPayload, response: Response) -> dict[str, Any]:
         username = _validate_username(payload.username)
         pw_hash = hash_password(payload.password)
-        user = db.create_first_admin(username, pw_hash)
+        recovery_code, rec_hash, rec_enc = _issue_recovery_code()
+        user = db.create_first_admin(username, pw_hash, rec_hash, rec_enc)
         if not user:
             raise HTTPException(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Владелец уже создан. Войдите в аккаунт или используйте инвайт-код.",
             )
         _set_session_cookie(response, user["id"])
-        return {"user": user}
+        return {"user": user, "recoveryCode": recovery_code}
 
     @app.post("/api/auth/login")
     def login(payload: SetupOrLoginPayload, request: Request, response: Response) -> dict[str, Any]:
         ip = _client_ip(request)
-        if not limiter.check_and_record(f"login:{ip}"):
+        clean_user = payload.username.strip()
+        if not limiter.check_and_record(f"login:{ip}") or not limiter.check_and_record(
+            f"login_user:{clean_user.lower()}"
+        ):
             raise HTTPException(
                 status_code=status.HTTP_429_TOO_MANY_REQUESTS,
                 detail="Слишком много попыток входа. Попробуйте через 5 минут.",
             )
-        row = db.get_user_by_username(payload.username.strip())
-        if not row or not verify_password(payload.password, row["password_hash"]):
+        row = db.get_user_by_username(clean_user)
+        if not row:
+            verify_dummy_secret(payload.password)
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Неверный логин или пароль.",
+            )
+        if not verify_password(payload.password, row["password_hash"]):
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Неверный логин или пароль.",
@@ -192,11 +242,14 @@ def create_app(
             )
         username = _validate_username(payload.username)
         pw_hash = hash_password(payload.password)
-        user, error = db.register_with_invite(username, pw_hash, payload.inviteCode)
+        recovery_code, rec_hash, rec_enc = _issue_recovery_code()
+        user, error = db.register_with_invite(
+            username, pw_hash, payload.inviteCode, rec_hash, rec_enc
+        )
         if error or not user:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=error or "Ошибка регистрации.")
         _set_session_cookie(response, user["id"])
-        return {"user": user}
+        return {"user": user, "recoveryCode": recovery_code}
 
     @app.post("/api/auth/logout")
     def logout(request: Request, response: Response) -> dict[str, bool]:
@@ -220,6 +273,77 @@ def create_app(
             )
         db.update_password(user["id"], hash_password(payload.newPassword), keep_token_hash=token_hash)
         return {"ok": True}
+
+    @app.get("/api/auth/recovery-code")
+    def get_recovery_code(
+        user_and_token: tuple[dict[str, Any], str] = Depends(require_user),
+    ) -> dict[str, Any]:
+        user, _ = user_and_token
+        row = db.get_user_by_id(user["id"])
+        if not row:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Пользователь не найден.")
+
+        # Для аккаунтов, созданных до v1.1.1, выпускаем резервный код при первом обращении
+        if not row["recovery_code_hash"]:
+            plain, rec_hash, rec_enc = _issue_recovery_code()
+            db.set_recovery_code(user["id"], rec_hash, rec_enc)
+            return {"recoveryCode": plain, "decryptable": True}
+
+        decrypted = decrypt_secret(row["recovery_code_enc"], settings.secret_key)
+        if decrypted is None:
+            return {"recoveryCode": None, "decryptable": False}
+        return {"recoveryCode": decrypted, "decryptable": True}
+
+    @app.post("/api/auth/recovery-code/regenerate")
+    def regenerate_recovery_code(
+        user_and_token: tuple[dict[str, Any], str] = Depends(require_user),
+    ) -> dict[str, Any]:
+        user, _ = user_and_token
+        plain, rec_hash, rec_enc = _issue_recovery_code()
+        db.set_recovery_code(user["id"], rec_hash, rec_enc)
+        return {"recoveryCode": plain, "decryptable": True}
+
+    @app.post("/api/auth/reset-password")
+    def reset_password(
+        payload: ResetPasswordPayload, request: Request, response: Response
+    ) -> dict[str, Any]:
+        ip = _client_ip(request)
+        clean_user = payload.username.strip()
+        if not limiter.check_and_record(f"reset:{ip}") or not limiter.check_and_record(
+            f"reset_user:{clean_user.lower()}"
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Слишком много попыток восстановления. Попробуйте через 5 минут.",
+            )
+
+        normalized = normalize_recovery_code(payload.recoveryCode)
+        row = db.get_user_by_username(clean_user)
+        if not row or not row["recovery_code_hash"]:
+            verify_dummy_secret(normalized)
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Неверный логин или резервный код.",
+            )
+
+        if not verify_password(normalized, row["recovery_code_hash"]):
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Неверный логин или резервный код.",
+            )
+
+        new_pw_hash = hash_password(payload.newPassword)
+        new_recovery_code, new_rec_hash, new_rec_enc = _issue_recovery_code()
+        db.reset_password_with_recovery(row["id"], new_pw_hash, new_rec_hash, new_rec_enc)
+
+        user = {
+            "id": row["id"],
+            "username": row["username"],
+            "isAdmin": bool(row["is_admin"]),
+            "createdAt": row["created_at"],
+        }
+        _set_session_cookie(response, user["id"])
+        return {"user": user, "recoveryCode": new_recovery_code}
 
     # ==================== USER TRACKER STATE ====================
     @app.get("/api/state")

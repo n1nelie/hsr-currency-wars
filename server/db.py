@@ -47,7 +47,9 @@ class Database:
                     username TEXT NOT NULL UNIQUE COLLATE NOCASE,
                     password_hash TEXT NOT NULL,
                     is_admin INTEGER NOT NULL DEFAULT 0,
-                    created_at TEXT NOT NULL
+                    created_at TEXT NOT NULL,
+                    recovery_code_hash TEXT,
+                    recovery_code_enc TEXT
                 );
 
                 CREATE TABLE IF NOT EXISTS sessions (
@@ -81,13 +83,27 @@ class Database:
                 CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
                 """
             )
+            # Мягкая миграция для баз, созданных на v1.1.0 без резервных кодов
+            user_cols = {
+                row["name"] for row in conn.execute("PRAGMA table_info(users)").fetchall()
+            }
+            if "recovery_code_hash" not in user_cols:
+                conn.execute("ALTER TABLE users ADD COLUMN recovery_code_hash TEXT")
+            if "recovery_code_enc" not in user_cols:
+                conn.execute("ALTER TABLE users ADD COLUMN recovery_code_enc TEXT")
 
     def count_users(self) -> int:
         with self._connect() as conn:
             row = conn.execute("SELECT COUNT(*) AS cnt FROM users").fetchone()
             return int(row["cnt"]) if row else 0
 
-    def create_first_admin(self, username: str, password_hash: str) -> dict[str, Any] | None:
+    def create_first_admin(
+        self,
+        username: str,
+        password_hash: str,
+        recovery_code_hash: str | None = None,
+        recovery_code_enc: str | None = None,
+    ) -> dict[str, Any] | None:
         """Атомарно создаёт первого владельца, только если пользователей ещё 0."""
         now = utc_now_iso()
         with self._connect() as conn:
@@ -98,8 +114,11 @@ class Database:
                     conn.execute("ROLLBACK")
                     return None
                 cur = conn.execute(
-                    "INSERT INTO users (username, password_hash, is_admin, created_at) VALUES (?, ?, 1, ?)",
-                    (username, password_hash, now),
+                    """
+                    INSERT INTO users (username, password_hash, is_admin, created_at, recovery_code_hash, recovery_code_enc)
+                    VALUES (?, ?, 1, ?, ?, ?)
+                    """,
+                    (username, password_hash, now, recovery_code_hash, recovery_code_enc),
                 )
                 uid = cur.lastrowid
                 conn.execute("COMMIT")
@@ -114,7 +133,12 @@ class Database:
                 raise
 
     def register_with_invite(
-        self, username: str, password_hash: str, invite_code: str
+        self,
+        username: str,
+        password_hash: str,
+        invite_code: str,
+        recovery_code_hash: str | None = None,
+        recovery_code_enc: str | None = None,
     ) -> tuple[dict[str, Any] | None, str | None]:
         """Атомарно проверяет инвайт, увеличивает счётчик и создаёт пользователя."""
         now = utc_now_iso()
@@ -146,8 +170,11 @@ class Database:
                     return None, "Пользователь с таким логином уже существует."
 
                 cur = conn.execute(
-                    "INSERT INTO users (username, password_hash, is_admin, created_at) VALUES (?, ?, 0, ?)",
-                    (username, password_hash, now),
+                    """
+                    INSERT INTO users (username, password_hash, is_admin, created_at, recovery_code_hash, recovery_code_enc)
+                    VALUES (?, ?, 0, ?, ?, ?)
+                    """,
+                    (username, password_hash, now, recovery_code_hash, recovery_code_enc),
                 )
                 uid = cur.lastrowid
                 conn.execute(
@@ -171,7 +198,10 @@ class Database:
     def get_user_by_username(self, username: str) -> dict[str, Any] | None:
         with self._connect() as conn:
             row = conn.execute(
-                "SELECT id, username, password_hash, is_admin, created_at FROM users WHERE username = ?",
+                """
+                SELECT id, username, password_hash, is_admin, created_at, recovery_code_hash, recovery_code_enc
+                FROM users WHERE username = ?
+                """,
                 (username,),
             ).fetchone()
             return dict(row) if row else None
@@ -179,7 +209,10 @@ class Database:
     def get_user_by_id(self, user_id: int) -> dict[str, Any] | None:
         with self._connect() as conn:
             row = conn.execute(
-                "SELECT id, username, password_hash, is_admin, created_at FROM users WHERE id = ?",
+                """
+                SELECT id, username, password_hash, is_admin, created_at, recovery_code_hash, recovery_code_enc
+                FROM users WHERE id = ?
+                """,
                 (user_id,),
             ).fetchone()
             return dict(row) if row else None
@@ -220,6 +253,40 @@ class Database:
                     )
                 else:
                     conn.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
+                conn.execute("COMMIT")
+            except Exception:
+                conn.execute("ROLLBACK")
+                raise
+
+    def set_recovery_code(
+        self, user_id: int, recovery_code_hash: str, recovery_code_enc: str
+    ) -> None:
+        with self._connect() as conn:
+            conn.execute(
+                "UPDATE users SET recovery_code_hash = ?, recovery_code_enc = ? WHERE id = ?",
+                (recovery_code_hash, recovery_code_enc, user_id),
+            )
+
+    def reset_password_with_recovery(
+        self,
+        user_id: int,
+        new_password_hash: str,
+        new_recovery_hash: str,
+        new_recovery_enc: str,
+    ) -> None:
+        """Атомарно обновляет пароль, ротирует резервный код и сбрасывает все старые сессии."""
+        with self._connect() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            try:
+                conn.execute(
+                    """
+                    UPDATE users
+                    SET password_hash = ?, recovery_code_hash = ?, recovery_code_enc = ?
+                    WHERE id = ?
+                    """,
+                    (new_password_hash, new_recovery_hash, new_recovery_enc, user_id),
+                )
+                conn.execute("DELETE FROM sessions WHERE user_id = ?", (user_id,))
                 conn.execute("COMMIT")
             except Exception:
                 conn.execute("ROLLBACK")

@@ -10,10 +10,22 @@ import { BackupDialog } from './components/BackupDialog';
 import { BondCard } from './components/BondCard';
 import { FilterBar } from './components/FilterBar';
 import { Header } from './components/Header';
+import { RecoveryCodeDialog } from './components/RecoveryCodeDialog';
 import { RunPlanner } from './components/RunPlanner';
 
 export function App() {
-  const { mode, needsSetup, user, setupOwner, login, register, logout } = useAuth();
+  const {
+    mode,
+    needsSetup,
+    user,
+    pendingRecoveryCode,
+    setupOwner,
+    login,
+    register,
+    resetPassword,
+    dismissRecoveryCode,
+    logout,
+  } = useAuth();
 
   const {
     syncStatus,
@@ -107,6 +119,7 @@ export function App() {
         onSetupOwner={setupOwner}
         onLogin={login}
         onRegister={register}
+        onResetPassword={resetPassword}
       />
     );
   }
@@ -270,12 +283,18 @@ export function App() {
       />
 
       {user && (
-        <AccountDialog
-          open={accountOpen}
-          user={user}
-          onLogout={logout}
-          onClose={() => setAccountOpen(false)}
-        />
+        <>
+          <AccountDialog
+            open={accountOpen}
+            user={user}
+            onLogout={logout}
+            onClose={() => setAccountOpen(false)}
+          />
+          <RecoveryCodeDialog
+            recovery={pendingRecoveryCode}
+            onClose={dismissRecoveryCode}
+          />
+        </>
       )}
     </div>
   );

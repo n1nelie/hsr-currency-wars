@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import re
 import secrets
 import threading
 import time
@@ -10,6 +11,10 @@ from collections import defaultdict
 
 PBKDF2_ITERATIONS = 310_000
 INVITE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+_DUMMY_PBKDF2_HASH = (
+    f"pbkdf2_sha256${PBKDF2_ITERATIONS}$"
+    "AAAAAAAAAAAAAAAAAAAAAA==$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+)
 
 
 def hash_password(password: str) -> str:
@@ -70,6 +75,86 @@ def generate_invite_code() -> str:
     part1 = "".join(secrets.choice(INVITE_ALPHABET) for _ in range(4))
     part2 = "".join(secrets.choice(INVITE_ALPHABET) for _ in range(4))
     return f"HSR-{part1}-{part2}"
+
+
+def generate_recovery_code() -> str:
+    """Генерирует криптостойкий резервный код восстановления (60 бит энтропии)."""
+    parts = ["".join(secrets.choice(INVITE_ALPHABET) for _ in range(4)) for _ in range(3)]
+    return f"REC-{'-'.join(parts)}"
+
+
+def normalize_recovery_code(code: str) -> str:
+    """Нормализует резервный код (убирает пробелы и дефисы, приводит к верхнему регистру)."""
+    return re.sub(r"[\s-]+", "", code.strip().upper())
+
+
+def verify_dummy_secret(secret: str) -> None:
+    """Выполняет фиктивную проверку PBKDF2 для сглаживания времени ответа при несуществующем логине."""
+    verify_password(secret, _DUMMY_PBKDF2_HASH)
+
+
+def _derive_cipher_keys(secret_key: str) -> tuple[bytes, bytes]:
+    raw_key = secret_key.encode("utf-8")
+    enc_key = hmac.new(raw_key, b"hsr-cw-recovery-enc-v1", hashlib.sha256).digest()
+    mac_key = hmac.new(raw_key, b"hsr-cw-recovery-mac-v1", hashlib.sha256).digest()
+    return enc_key, mac_key
+
+
+def _hmac_ctr_keystream(enc_key: bytes, nonce: bytes, length: int) -> bytes:
+    chunks: list[bytes] = []
+    counter = 0
+    produced = 0
+    while produced < length:
+        block = hmac.new(
+            enc_key, nonce + counter.to_bytes(4, "big"), hashlib.sha256
+        ).digest()
+        chunks.append(block)
+        produced += len(block)
+        counter += 1
+    return b"".join(chunks)[:length]
+
+
+def encrypt_secret(plaintext: str, secret_key: str) -> str:
+    """Шифрует резервный код (HMAC-SHA256-CTR + Encrypt-then-MAC) только средствами stdlib."""
+    enc_key, mac_key = _derive_cipher_keys(secret_key)
+    nonce = secrets.token_bytes(16)
+    data = plaintext.encode("utf-8")
+    stream = _hmac_ctr_keystream(enc_key, nonce, len(data))
+    ciphertext = bytes(a ^ b for a, b in zip(data, stream))
+    tag = hmac.new(mac_key, b"v1" + nonce + ciphertext, hashlib.sha256).digest()
+    return (
+        "v1$"
+        f"{base64.urlsafe_b64encode(nonce).decode('ascii')}$"
+        f"{base64.urlsafe_b64encode(ciphertext).decode('ascii')}$"
+        f"{base64.urlsafe_b64encode(tag).decode('ascii')}"
+    )
+
+
+def decrypt_secret(token: str | None, secret_key: str) -> str | None:
+    """Расшифровывает резервный код; возвращает None при повреждении или смене SECRET_KEY."""
+    if not token:
+        return None
+    try:
+        version, nonce_b64, ct_b64, tag_b64 = token.split("$", 3)
+        if version != "v1":
+            return None
+        nonce = base64.urlsafe_b64decode(nonce_b64.encode("ascii"))
+        ciphertext = base64.urlsafe_b64decode(ct_b64.encode("ascii"))
+        tag = base64.urlsafe_b64decode(tag_b64.encode("ascii"))
+    except (ValueError, TypeError):
+        return None
+
+    enc_key, mac_key = _derive_cipher_keys(secret_key)
+    expected_tag = hmac.new(mac_key, b"v1" + nonce + ciphertext, hashlib.sha256).digest()
+    if not hmac.compare_digest(tag, expected_tag):
+        return None
+
+    stream = _hmac_ctr_keystream(enc_key, nonce, len(ciphertext))
+    plaintext = bytes(a ^ b for a, b in zip(ciphertext, stream))
+    try:
+        return plaintext.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
 
 
 class RateLimiter:

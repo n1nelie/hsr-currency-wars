@@ -85,7 +85,17 @@ export async function probeServerAuth(): Promise<AuthStatusResponse | null> {
   }
 }
 
-export function apiSetupOwner(username: string, password: string): Promise<{ user: AuthUser }> {
+export interface AuthWithRecoveryResponse {
+  user: AuthUser;
+  recoveryCode: string;
+}
+
+export interface RecoveryCodeResponse {
+  recoveryCode: string | null;
+  decryptable: boolean;
+}
+
+export function apiSetupOwner(username: string, password: string): Promise<AuthWithRecoveryResponse> {
   return apiRequest('./api/auth/setup', {
     method: 'POST',
     body: JSON.stringify({ username, password }),
@@ -103,7 +113,7 @@ export function apiRegister(
   username: string,
   password: string,
   inviteCode: string,
-): Promise<{ user: AuthUser }> {
+): Promise<AuthWithRecoveryResponse> {
   return apiRequest('./api/auth/register', {
     method: 'POST',
     body: JSON.stringify({ username, password, inviteCode }),
@@ -121,6 +131,27 @@ export function apiChangePassword(
   return apiRequest('./api/auth/password', {
     method: 'POST',
     body: JSON.stringify({ currentPassword, newPassword }),
+  });
+}
+
+export function apiGetRecoveryCode(): Promise<RecoveryCodeResponse> {
+  return apiRequest('./api/auth/recovery-code');
+}
+
+export function apiRegenerateRecoveryCode(): Promise<RecoveryCodeResponse> {
+  return apiRequest('./api/auth/recovery-code/regenerate', {
+    method: 'POST',
+  });
+}
+
+export function apiResetPassword(
+  username: string,
+  recoveryCode: string,
+  newPassword: string,
+): Promise<AuthWithRecoveryResponse> {
+  return apiRequest('./api/auth/reset-password', {
+    method: 'POST',
+    body: JSON.stringify({ username, recoveryCode, newPassword }),
   });
 }
 
