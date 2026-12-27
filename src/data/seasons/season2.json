@@ -1,0 +1,2441 @@
+{
+  "seasonId": "s2-voyage-into-the-canvas",
+  "seasonNumber": 2,
+  "name": {
+    "ru": "Путешествие в картину",
+    "en": "Voyage Into the Canvas"
+  },
+  "rankRequirementName": {
+    "ru": "Мастер инвестиций",
+    "en": "Investment Master"
+  },
+  "generatedAt": "2026-12-27T17:15:50.458947+00:00",
+  "bonds": [
+    {
+      "id": 200402,
+      "category": "school",
+      "priority": 1,
+      "name": {
+        "ru": "Комбо",
+        "en": "Combo"
+      },
+      "allTiers": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300301",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Комбо-4",
+            "en": "4 Combo"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Комбо-4",
+            "en": "Activate 4 Combo"
+          }
+        },
+        {
+          "id": "7300302",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Комбо-6",
+            "en": "6 Combo"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Комбо-6",
+            "en": "Activate 6 Combo"
+          }
+        },
+        {
+          "id": "7300303",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Комбо-6 на ранге Мастер инвестиций и выше",
+            "en": "Activates 6 Combo at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1405,
+        1412,
+        1211,
+        1313,
+        1212,
+        1215,
+        1402
+      ]
+    },
+    {
+      "id": 200102,
+      "category": "school",
+      "priority": 2,
+      "name": {
+        "ru": "Бонус-атака",
+        "en": "Follow-Up ATK"
+      },
+      "allTiers": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300304",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Бонус-атака-5",
+            "en": "5 Follow-Up ATK"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Бонус-атака-5",
+            "en": "Activate 5 Follow-Up ATK"
+          }
+        },
+        {
+          "id": "7300305",
+          "kind": "tier",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Бонус-атака-7",
+            "en": "7 Follow-Up ATK"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Бонус-атака-7",
+            "en": "Activate 7 Follow-Up ATK"
+          }
+        },
+        {
+          "id": "7300306",
+          "kind": "rank",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (7)",
+            "en": "Inv. Master+ (7)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Бонус-атака-7 на ранге Мастер инвестиций и выше",
+            "en": "Activate 7 Follow-Up ATK at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1224,
+        1112,
+        1309,
+        1220,
+        1304,
+        1403,
+        1504
+      ]
+    },
+    {
+      "id": 200202,
+      "category": "school",
+      "priority": 3,
+      "name": {
+        "ru": "Периодический урон",
+        "en": "DoT"
+      },
+      "allTiers": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300307",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Периодический урон-5",
+            "en": "5 DoT"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Периодический урон-5",
+            "en": "Activate 5 DoT"
+          }
+        },
+        {
+          "id": "7300308",
+          "kind": "tier",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Периодический урон-7",
+            "en": "7 DoT"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Периодический урон-7",
+            "en": "Activate 7 DoT"
+          }
+        },
+        {
+          "id": "7300309",
+          "kind": "rank",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (7)",
+            "en": "Inv. Master+ (7)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Периодический урон-7 на ранге Мастер инвестиций и выше",
+            "en": "Activate 7 DoT at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1210,
+        1307,
+        1410,
+        1105,
+        1218,
+        1103,
+        1005
+      ]
+    },
+    {
+      "id": 200302,
+      "category": "school",
+      "priority": 4,
+      "name": {
+        "ru": "Групповая атака",
+        "en": "AoE ATK"
+      },
+      "allTiers": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300310",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Групповая атака-4",
+            "en": "4 AoE ATK"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Групповая атака-4",
+            "en": "Activate 4 AoE ATK"
+          }
+        },
+        {
+          "id": "7300311",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Групповая атака-6",
+            "en": "6 AoE ATK"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Групповая атака-6",
+            "en": "Activate 6 AoE ATK"
+          }
+        },
+        {
+          "id": "7300312",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Групповая атака-6 на ранге Мастер инвестиций и выше",
+            "en": "Activates 6 AoE ATK at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1004,
+        1222,
+        1401,
+        1406,
+        1308,
+        1507,
+        1314
+      ]
+    },
+    {
+      "id": 200502,
+      "category": "school",
+      "priority": 5,
+      "name": {
+        "ru": "Пробитие",
+        "en": "Break"
+      },
+      "allTiers": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300313",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Пробитие-4",
+            "en": "4 Break"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Пробитие-4",
+            "en": "Activate 4 Break"
+          }
+        },
+        {
+          "id": "7300314",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Пробитие-6",
+            "en": "6 Break"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Пробитие-6",
+            "en": "Activate 6 Break"
+          }
+        },
+        {
+          "id": "7300315",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Пробитие-6 на ранге Мастер инвестиций и выше",
+            "en": "Activate 6 Break at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1315,
+        1225,
+        1310,
+        1321,
+        1317,
+        1214
+      ]
+    },
+    {
+      "id": 200602,
+      "category": "school",
+      "priority": 6,
+      "name": {
+        "ru": "Призыв",
+        "en": "Summon"
+      },
+      "allTiers": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300316",
+          "kind": "tier",
+          "threshold": 2,
+          "shortLabel": {
+            "ru": "Призыв-2",
+            "en": "2 Summon"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Призыв-2",
+            "en": "Activate 2 Summon"
+          }
+        },
+        {
+          "id": "7300317",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Призыв-4",
+            "en": "4 Summon"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Призыв-4",
+            "en": "Activate 4 Summon"
+          }
+        },
+        {
+          "id": "7300318",
+          "kind": "rank",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (4)",
+            "en": "Inv. Master+ (4)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Призыв-4 на ранге Мастер инвестиций и выше",
+            "en": "Activate 4 Summon at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1413,
+        1204,
+        1512,
+        1407,
+        1409,
+        1415
+      ]
+    },
+    {
+      "id": 200702,
+      "category": "school",
+      "priority": 7,
+      "name": {
+        "ru": "Радость",
+        "en": "Elation"
+      },
+      "allTiers": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300319",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Радость-5",
+            "en": "5 Elation"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Радость-5",
+            "en": "Activate 5 Elation"
+          }
+        },
+        {
+          "id": "7300320",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Радость-6",
+            "en": "6 Elation"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Радость-6",
+            "en": "Activate 6 Elation"
+          }
+        },
+        {
+          "id": "7300321",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Радость-6 на ранге Мастер инвестиций и выше",
+            "en": "Activate 6 Elation at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1501,
+        1306,
+        1506,
+        1502,
+        1513,
+        1511
+      ]
+    },
+    {
+      "id": 200802,
+      "category": "school",
+      "priority": 8,
+      "name": {
+        "ru": "Контратака",
+        "en": "Counter"
+      },
+      "allTiers": [
+        2,
+        4,
+        6
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300322",
+          "kind": "tier",
+          "threshold": 2,
+          "shortLabel": {
+            "ru": "Контратака-2",
+            "en": "2 Counter"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Контратака-2",
+            "en": "Activate 2 Counter"
+          }
+        },
+        {
+          "id": "7300323",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Контратака-4",
+            "en": "4 Counter"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Контратака-4",
+            "en": "Activate 4 Counter"
+          }
+        },
+        {
+          "id": "7300324",
+          "kind": "rank",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (4)",
+            "en": "Inv. Master+ (4)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Контратака-4 на ранге Мастер инвестиций и выше",
+            "en": "Activate 4 Counter at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1404,
+        1221,
+        1208,
+        1205,
+        1107
+      ]
+    },
+    {
+      "id": 200902,
+      "category": "school",
+      "priority": 9,
+      "name": {
+        "ru": "Энергия",
+        "en": "Energy"
+      },
+      "allTiers": [
+        2,
+        4,
+        6
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300325",
+          "kind": "tier",
+          "threshold": 2,
+          "shortLabel": {
+            "ru": "Энергия-2",
+            "en": "2 Energy"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Энергия-2",
+            "en": "Activate 2 Energy"
+          }
+        },
+        {
+          "id": "7300326",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Энергия-4",
+            "en": "4 Energy"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Энергия-4",
+            "en": "Activate 4 Energy"
+          }
+        },
+        {
+          "id": "7300327",
+          "kind": "rank",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (4)",
+            "en": "Inv. Master+ (4)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Энергия-4 на ранге Мастер инвестиций и выше",
+            "en": "Activate 4 Energy at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1512,
+        1505,
+        8009,
+        1510,
+        1217
+      ]
+    },
+    {
+      "id": 201002,
+      "category": "school",
+      "priority": 10,
+      "name": {
+        "ru": "Исцеление",
+        "en": "Heal"
+      },
+      "allTiers": [
+        2,
+        4,
+        6
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300328",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Исцеление-4",
+            "en": "4 Heal"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Исцеление-4",
+            "en": "Activate 4 Heal"
+          }
+        },
+        {
+          "id": "7300329",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Исцеление-6",
+            "en": "6 Heal"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Исцеление-6",
+            "en": "Activate 6 Heal"
+          }
+        },
+        {
+          "id": "7300330",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Исцеление-6 на ранге Мастер инвестиций и выше",
+            "en": "Activate 6 Heal at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1222,
+        1211,
+        1105,
+        1203,
+        1409,
+        1217
+      ]
+    },
+    {
+      "id": 201102,
+      "category": "school",
+      "priority": 11,
+      "name": {
+        "ru": "Защита",
+        "en": "Defender"
+      },
+      "allTiers": [
+        2,
+        3
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300331",
+          "kind": "tier",
+          "threshold": 3,
+          "shortLabel": {
+            "ru": "Защита-3",
+            "en": "3 Defender"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Защита-3",
+            "en": "Activate 3 Defender"
+          }
+        },
+        {
+          "id": "7300332",
+          "kind": "rank",
+          "threshold": 3,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (3)",
+            "en": "Inv. Master+ (3)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Защита-3 на ранге Мастер инвестиций и выше",
+            "en": "Activate 3 Defender at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1503,
+        1208,
+        1304
+      ]
+    },
+    {
+      "id": 100102,
+      "category": "faction",
+      "priority": 1,
+      "name": {
+        "ru": "Флот Сяньчжоу",
+        "en": "Xianzhou Fleet"
+      },
+      "allTiers": [
+        2,
+        4,
+        6,
+        9
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300333",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Флот Сяньчжоу-4",
+            "en": "4 Xianzhou Fleet"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Флот Сяньчжоу-4",
+            "en": "Activate 4 Xianzhou Fleet"
+          }
+        },
+        {
+          "id": "7300334",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Флот Сяньчжоу-6",
+            "en": "6 Xianzhou Fleet"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Флот Сяньчжоу-6",
+            "en": "Activate 6 Xianzhou Fleet"
+          }
+        },
+        {
+          "id": "7300335",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Флот Сяньчжоу-6 на ранге Мастер инвестиций и выше",
+            "en": "Activate 6 Xianzhou Fleet at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1210,
+        1222,
+        1221,
+        1220,
+        1218,
+        1215,
+        1214
+      ]
+    },
+    {
+      "id": 100202,
+      "category": "faction",
+      "priority": 2,
+      "name": {
+        "ru": "Сад существ",
+        "en": "Beast Garden"
+      },
+      "allTiers": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300336",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Сад существ-5",
+            "en": "5 Beast Garden"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Сад существ-5",
+            "en": "Activate 5 Beast Garden"
+          }
+        },
+        {
+          "id": "7300337",
+          "kind": "tier",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Сад существ-7",
+            "en": "7 Beast Garden"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Сад существ-7",
+            "en": "Activate 7 Beast Garden"
+          }
+        },
+        {
+          "id": "7300338",
+          "kind": "rank",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (7)",
+            "en": "Inv. Master+ (7)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Сад существ-7 на ранге Мастер инвестиций и выше",
+            "en": "Activate 7 Beast Garden at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1405,
+        1413,
+        1410,
+        1404,
+        1406,
+        1409,
+        1402
+      ]
+    },
+    {
+      "id": 100302,
+      "category": "faction",
+      "priority": 3,
+      "name": {
+        "ru": "Игры фантаны",
+        "en": "Phantasmoon Games"
+      },
+      "allTiers": [
+        3,
+        5,
+        7,
+        10
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300339",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Игры фантаны-5",
+            "en": "5 Phantasmoon Games"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Игры фантаны-5",
+            "en": "Activate 5 Phantasmoon Games"
+          }
+        },
+        {
+          "id": "7300340",
+          "kind": "tier",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Игры фантаны-7",
+            "en": "7 Phantasmoon Games"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Игры фантаны-7",
+            "en": "Activate 7 Phantasmoon Games"
+          }
+        },
+        {
+          "id": "7300341",
+          "kind": "rank",
+          "threshold": 7,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (7)",
+            "en": "Inv. Master+ (7)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Игры фантаны-7 на ранге Мастер инвестиций и выше",
+            "en": "Activates 7 Phantasmoon Games at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1503,
+        1501,
+        1313,
+        1505,
+        1506,
+        1507,
+        1504
+      ]
+    },
+    {
+      "id": 100402,
+      "category": "faction",
+      "priority": 4,
+      "name": {
+        "ru": "Межзвёздные путешественники",
+        "en": "Galactic Voyager"
+      },
+      "allTiers": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300342",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Межзвёздные путешественники-4",
+            "en": "4 Galactic Voyager"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Межзвёздные путешественники-4",
+            "en": "Activate 4 Galactic Voyager"
+          }
+        },
+        {
+          "id": "7300343",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Межзвёздные путешественники-6",
+            "en": "6 Galactic Voyager"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Межзвёздные путешественники-6",
+            "en": "Activate 6 Galactic Voyager"
+          }
+        },
+        {
+          "id": "7300344",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Межзвёздные путешественники-6 на ранге Мастер инвестиций и выше",
+            "en": "Activate 6 Galactic Voyager at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1315,
+        1225,
+        1401,
+        1105,
+        1203,
+        1304,
+        1107
+      ]
+    },
+    {
+      "id": 100502,
+      "category": "faction",
+      "priority": 5,
+      "name": {
+        "ru": "Серебряные рельсы Освоения",
+        "en": "Trailblaze Silver Rail"
+      },
+      "allTiers": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300345",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Серебряные рельсы Освоения-4",
+            "en": "4 Trailblaze Silver Rail"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Серебряные рельсы Освоения-4",
+            "en": "Activate 4 Trailblaze Silver Rail"
+          }
+        },
+        {
+          "id": "7300346",
+          "kind": "tier",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Серебряные рельсы Освоения-6",
+            "en": "6 Trailblaze Silver Rail"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Серебряные рельсы Освоения-6",
+            "en": "Activate 6 Trailblaze Silver Rail"
+          }
+        },
+        {
+          "id": "7300347",
+          "kind": "rank",
+          "threshold": 6,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (6)",
+            "en": "Inv. Master+ (6)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Серебряные рельсы Освоения-6 на ранге Мастер инвестиций и выше",
+            "en": "Activate 6 Trailblaze Silver Rail at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1004,
+        1224,
+        1313,
+        8009,
+        1510,
+        1213,
+        6042
+      ]
+    },
+    {
+      "id": 100602,
+      "category": "faction",
+      "priority": 6,
+      "name": {
+        "ru": "Гильдия Звездограда",
+        "en": "Astropolis Merchant Guild"
+      },
+      "allTiers": [
+        2,
+        4
+      ],
+      "hasEmblem": true,
+      "isSpecialStarRule": true,
+      "tasks": [
+        {
+          "id": "7300365",
+          "kind": "tier",
+          "threshold": 2,
+          "shortLabel": {
+            "ru": "3★-2",
+            "en": "2× 3★"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Гильдия Звездограда 3★-2",
+            "en": "Activate \"2 3-Star\" Astropolis Merchant Guild"
+          }
+        },
+        {
+          "id": "7300366",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "3★-4",
+            "en": "4× 3★"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Гильдия Звездограда 3★-4",
+            "en": "Activate \"4 3-Star\" Astropolis Merchant Guild"
+          }
+        },
+        {
+          "id": "7300367",
+          "kind": "rank",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (3★-4)",
+            "en": "Inv. Master+ (4× 3★)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Гильдия Звездограда 3★-4 на ранге Мастер инвестиций и выше",
+            "en": "Activates \"4 3-Star\" Astropolis Merchant Guild at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1503,
+        1112,
+        1512,
+        1502,
+        1513,
+        1314
+      ]
+    },
+    {
+      "id": 100702,
+      "category": "faction",
+      "priority": 7,
+      "name": {
+        "ru": "Заоблачный квинтет",
+        "en": "High-Cloud Quintet"
+      },
+      "allTiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "hasEmblem": false,
+      "tasks": [
+        {
+          "id": "7300348",
+          "kind": "tier",
+          "threshold": 3,
+          "shortLabel": {
+            "ru": "Заоблачный квинтет-3",
+            "en": "3 High-Cloud Quintet"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Заоблачный квинтет-3",
+            "en": "Activate 3 High-Cloud Quintet"
+          }
+        },
+        {
+          "id": "7300349",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Заоблачный квинтет-5",
+            "en": "5 High-Cloud Quintet"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Заоблачный квинтет-5",
+            "en": "Activate 5 High-Cloud Quintet"
+          }
+        },
+        {
+          "id": "7300350",
+          "kind": "rank",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (5)",
+            "en": "Inv. Master+ (5)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Заоблачный квинтет-5 на ранге Мастер инвестиций и выше",
+            "en": "Activate 5 High-Cloud Quintet at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1204,
+        1211,
+        1212,
+        1205,
+        1213
+      ]
+    },
+    {
+      "id": 100802,
+      "category": "faction",
+      "priority": 8,
+      "name": {
+        "ru": "Охотники за Стелларонами",
+        "en": "Stellaron Hunters"
+      },
+      "allTiers": [
+        2,
+        3,
+        5,
+        7
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300351",
+          "kind": "tier",
+          "threshold": 3,
+          "shortLabel": {
+            "ru": "Охотники за Стелларонами-3",
+            "en": "3 Stellaron Hunters"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Охотники за Стелларонами-3",
+            "en": "Activate 3 Stellaron Hunter"
+          }
+        },
+        {
+          "id": "7300352",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Охотники за Стелларонами-5",
+            "en": "5 Stellaron Hunters"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Охотники за Стелларонами-5",
+            "en": "Activate 5 Stellaron Hunter"
+          }
+        },
+        {
+          "id": "7300353",
+          "kind": "rank",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (5)",
+            "en": "Inv. Master+ (5)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Охотники за Стелларонами-5 на ранге Мастер инвестиций и выше",
+            "en": "Activate 5 Stellaron Hunter at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1310,
+        8009,
+        1506,
+        1507,
+        1005
+      ]
+    },
+    {
+      "id": 100902,
+      "category": "faction",
+      "priority": 9,
+      "name": {
+        "ru": "Маленькие гиганты",
+        "en": "Little Giant"
+      },
+      "allTiers": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300354",
+          "kind": "tier",
+          "threshold": 3,
+          "shortLabel": {
+            "ru": "Маленькие гиганты-3",
+            "en": "3 Little Giant"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Маленькие гиганты-3",
+            "en": "Activate 3 Little Giant"
+          }
+        },
+        {
+          "id": "7300355",
+          "kind": "tier",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Маленькие гиганты-5",
+            "en": "5 Little Giant"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Маленькие гиганты-5",
+            "en": "Activate 5 Little Giant"
+          }
+        },
+        {
+          "id": "7300356",
+          "kind": "rank",
+          "threshold": 5,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (5)",
+            "en": "Inv. Master+ (5)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Маленькие гиганты-5 на ранге Мастер инвестиций и выше",
+            "en": "Activate 5 Little Giant at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1412,
+        1306,
+        1208,
+        1403,
+        1217
+      ]
+    },
+    {
+      "id": 101002,
+      "category": "faction",
+      "priority": 10,
+      "name": {
+        "ru": "Переплетение грёз",
+        "en": "Intertwined Dreamscapes"
+      },
+      "allTiers": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300357",
+          "kind": "tier",
+          "threshold": 2,
+          "shortLabel": {
+            "ru": "Переплетение грёз-2",
+            "en": "2 Intertwined Dreamscapes"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Переплетение грёз-2",
+            "en": "Activate 2 Intertwined Dreamscapes"
+          }
+        },
+        {
+          "id": "7300358",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Переплетение грёз-4",
+            "en": "4 Intertwined Dreamscapes"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Переплетение грёз-4",
+            "en": "Activate 4 Intertwined Dreamscapes"
+          }
+        },
+        {
+          "id": "7300359",
+          "kind": "rank",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (4)",
+            "en": "Inv. Master+ (4)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Переплетение грёз-4 на ранге Мастер инвестиций и выше",
+            "en": "Activate 4 Intertwined Dreamscapes at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1413,
+        1307,
+        1306,
+        1321,
+        1308
+      ]
+    },
+    {
+      "id": 101102,
+      "category": "faction",
+      "priority": 11,
+      "name": {
+        "ru": "Девчачий бэнд",
+        "en": "Girls Band"
+      },
+      "allTiers": [
+        1,
+        4
+      ],
+      "hasEmblem": false,
+      "tasks": [
+        {
+          "id": "7300360",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Девчачий бэнд-4",
+            "en": "4 Girls Band"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Девчачий бэнд-4",
+            "en": "Activate 4 Girls Band"
+          }
+        },
+        {
+          "id": "7300361",
+          "kind": "rank",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (4)",
+            "en": "Inv. Master+ (4)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Девчачий бэнд-4 на ранге Мастер инвестиций и выше",
+            "en": "Activate 4 Girls Band at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1501,
+        1309,
+        1317,
+        1103
+      ]
+    },
+    {
+      "id": 101202,
+      "category": "faction",
+      "priority": 12,
+      "name": {
+        "ru": "Золотой ресторан",
+        "en": "The Grand Restaurant"
+      },
+      "allTiers": [
+        2,
+        3,
+        4
+      ],
+      "hasEmblem": true,
+      "tasks": [
+        {
+          "id": "7300362",
+          "kind": "tier",
+          "threshold": 3,
+          "shortLabel": {
+            "ru": "Золотой ресторан-3",
+            "en": "3 The Grand Restaurant"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Золотой ресторан-3",
+            "en": "Activate 3 The Grand Restaurant"
+          }
+        },
+        {
+          "id": "7300363",
+          "kind": "tier",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Золотой ресторан-4",
+            "en": "4 The Grand Restaurant"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Золотой ресторан-4",
+            "en": "Activate 4 The Grand Restaurant"
+          }
+        },
+        {
+          "id": "7300364",
+          "kind": "rank",
+          "threshold": 4,
+          "shortLabel": {
+            "ru": "Мастер инвестиций+ (4)",
+            "en": "Inv. Master+ (4)"
+          },
+          "fullTitle": {
+            "ru": "Активируйте связь Золотой ресторан-4 на ранге Мастер инвестиций и выше",
+            "en": "Activates 4 The Grand Restaurant at Investment Master rank or above"
+          }
+        }
+      ],
+      "characterIds": [
+        1404,
+        1407,
+        1415,
+        1408
+      ]
+    }
+  ],
+  "characters": {
+    "1004": {
+      "avatarId": 1004,
+      "name": {
+        "ru": "Вельт",
+        "en": "Welt"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100502,
+        200302
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1005": {
+      "avatarId": 1005,
+      "name": {
+        "ru": "Кафка",
+        "en": "Kafka"
+      },
+      "cost": 5,
+      "position": "front",
+      "bondIds": [
+        100802,
+        200202
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1103": {
+      "avatarId": 1103,
+      "name": {
+        "ru": "Сервал",
+        "en": "Serval"
+      },
+      "cost": 4,
+      "position": "front",
+      "bondIds": [
+        101102,
+        200202
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1105": {
+      "avatarId": 1105,
+      "name": {
+        "ru": "Наташа",
+        "en": "Natasha"
+      },
+      "cost": 2,
+      "position": "back",
+      "bondIds": [
+        100402,
+        200202,
+        201002
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1107": {
+      "avatarId": 1107,
+      "name": {
+        "ru": "Клара",
+        "en": "Clara"
+      },
+      "cost": 5,
+      "position": "flex",
+      "bondIds": [
+        100402,
+        200802
+      ],
+      "extraBondNames": [
+        {
+          "ru": "Искусный механик",
+          "en": "Ingenious Artificer"
+        }
+      ],
+      "hasLocalImage": true
+    },
+    "1112": {
+      "avatarId": 1112,
+      "name": {
+        "ru": "Топаз и Счетовод",
+        "en": "Topaz & Numby"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100602,
+        200102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1203": {
+      "avatarId": 1203,
+      "name": {
+        "ru": "Лоча",
+        "en": "Luocha"
+      },
+      "cost": 3,
+      "position": "flex",
+      "bondIds": [
+        100402,
+        201002
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1204": {
+      "avatarId": 1204,
+      "name": {
+        "ru": "Цзин Юань",
+        "en": "Jing Yuan"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100702,
+        200602
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1205": {
+      "avatarId": 1205,
+      "name": {
+        "ru": "Блэйд",
+        "en": "Blade"
+      },
+      "cost": 4,
+      "position": "flex",
+      "bondIds": [
+        100702,
+        200802
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1208": {
+      "avatarId": 1208,
+      "name": {
+        "ru": "Фу Сюань",
+        "en": "Fu Xuan"
+      },
+      "cost": 3,
+      "position": "back",
+      "bondIds": [
+        100902,
+        200802,
+        201102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1210": {
+      "avatarId": 1210,
+      "name": {
+        "ru": "Гуйнайфэнь",
+        "en": "Guinaifen"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100102,
+        200202
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1211": {
+      "avatarId": 1211,
+      "name": {
+        "ru": "Байлу",
+        "en": "Bailu"
+      },
+      "cost": 2,
+      "position": "back",
+      "bondIds": [
+        100702,
+        200402,
+        201002
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1212": {
+      "avatarId": 1212,
+      "name": {
+        "ru": "Цзинлю",
+        "en": "Jingliu"
+      },
+      "cost": 3,
+      "position": "flex",
+      "bondIds": [
+        100702,
+        200402
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1213": {
+      "avatarId": 1213,
+      "name": {
+        "ru": "Дань Хэн: Пожиратель Луны",
+        "en": "Dan Heng • Imbibitor Lunae"
+      },
+      "cost": 5,
+      "position": "front",
+      "bondIds": [
+        100502,
+        100702
+      ],
+      "extraBondNames": [
+        {
+          "ru": "Двойной зов дракона",
+          "en": "Twin Dragons' Call"
+        }
+      ],
+      "hasLocalImage": true
+    },
+    "1214": {
+      "avatarId": 1214,
+      "name": {
+        "ru": "Сюэи",
+        "en": "Xueyi"
+      },
+      "cost": 5,
+      "position": "front",
+      "bondIds": [
+        100102,
+        200502
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1215": {
+      "avatarId": 1215,
+      "name": {
+        "ru": "Ханья",
+        "en": "Hanya"
+      },
+      "cost": 4,
+      "position": "back",
+      "bondIds": [
+        100102,
+        200402
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1217": {
+      "avatarId": 1217,
+      "name": {
+        "ru": "Хохо",
+        "en": "Huohuo"
+      },
+      "cost": 4,
+      "position": "back",
+      "bondIds": [
+        100902,
+        200902,
+        201002
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1218": {
+      "avatarId": 1218,
+      "name": {
+        "ru": "Цзяоцю",
+        "en": "Jiaoqiu"
+      },
+      "cost": 3,
+      "position": "front",
+      "bondIds": [
+        100102,
+        200202
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1220": {
+      "avatarId": 1220,
+      "name": {
+        "ru": "Фэйсяо",
+        "en": "Feixiao"
+      },
+      "cost": 3,
+      "position": "front",
+      "bondIds": [
+        100102,
+        200102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1221": {
+      "avatarId": 1221,
+      "name": {
+        "ru": "Юньли",
+        "en": "Yunli"
+      },
+      "cost": 2,
+      "position": "flex",
+      "bondIds": [
+        100102,
+        200802
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1222": {
+      "avatarId": 1222,
+      "name": {
+        "ru": "Линша",
+        "en": "Lingsha"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100102,
+        200302,
+        201002
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1224": {
+      "avatarId": 1224,
+      "name": {
+        "ru": "Март 7",
+        "en": "March 7th"
+      },
+      "cost": 1,
+      "position": "back",
+      "bondIds": [
+        100502,
+        200102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1225": {
+      "avatarId": 1225,
+      "name": {
+        "ru": "Фуга",
+        "en": "Fugue"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100402,
+        200502
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1304": {
+      "avatarId": 1304,
+      "name": {
+        "ru": "Авантюрин",
+        "en": "Aventurine"
+      },
+      "cost": 4,
+      "position": "flex",
+      "bondIds": [
+        100402,
+        200102,
+        201102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1306": {
+      "avatarId": 1306,
+      "name": {
+        "ru": "Искорка",
+        "en": "Sparkle"
+      },
+      "cost": 2,
+      "position": "front",
+      "bondIds": [
+        100902,
+        101002,
+        200702
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1307": {
+      "avatarId": 1307,
+      "name": {
+        "ru": "Чёрный Лебедь",
+        "en": "Black Swan"
+      },
+      "cost": 1,
+      "position": "back",
+      "bondIds": [
+        101002,
+        200202
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1308": {
+      "avatarId": 1308,
+      "name": {
+        "ru": "Ахерон",
+        "en": "Acheron"
+      },
+      "cost": 4,
+      "position": "front",
+      "bondIds": [
+        101002,
+        200302
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1309": {
+      "avatarId": 1309,
+      "name": {
+        "ru": "Зарянка",
+        "en": "Robin"
+      },
+      "cost": 2,
+      "position": "front",
+      "bondIds": [
+        101102,
+        200102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1310": {
+      "avatarId": 1310,
+      "name": {
+        "ru": "Светлячок",
+        "en": "Firefly"
+      },
+      "cost": 2,
+      "position": "front",
+      "bondIds": [
+        100802,
+        200502
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1313": {
+      "avatarId": 1313,
+      "name": {
+        "ru": "Воскресенье",
+        "en": "Sunday"
+      },
+      "cost": 2,
+      "position": "flex",
+      "bondIds": [
+        100302,
+        100502,
+        200402
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1314": {
+      "avatarId": 1314,
+      "name": {
+        "ru": "Яшма",
+        "en": "Jade"
+      },
+      "cost": 5,
+      "position": "back",
+      "bondIds": [
+        100602,
+        200302
+      ],
+      "extraBondNames": [
+        {
+          "ru": "Управляющий чёрного рынка",
+          "en": "Black Market Manager"
+        }
+      ],
+      "hasLocalImage": true
+    },
+    "1315": {
+      "avatarId": 1315,
+      "name": {
+        "ru": "Бутхилл",
+        "en": "Boothill"
+      },
+      "cost": 1,
+      "position": "front",
+      "bondIds": [
+        100402,
+        200502
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1317": {
+      "avatarId": 1317,
+      "name": {
+        "ru": "Раппа",
+        "en": "Rappa"
+      },
+      "cost": 3,
+      "position": "back",
+      "bondIds": [
+        101102,
+        200502
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1321": {
+      "avatarId": 1321,
+      "name": {
+        "ru": "Георгина",
+        "en": "The Dahlia"
+      },
+      "cost": 3,
+      "position": "flex",
+      "bondIds": [
+        101002,
+        200502
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1401": {
+      "avatarId": 1401,
+      "name": {
+        "ru": "Великая Герта",
+        "en": "The Herta"
+      },
+      "cost": 2,
+      "position": "front",
+      "bondIds": [
+        100402,
+        200302
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1402": {
+      "avatarId": 1402,
+      "name": {
+        "ru": "Аглая",
+        "en": "Aglaea"
+      },
+      "cost": 5,
+      "position": "front",
+      "bondIds": [
+        100202,
+        200402
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1403": {
+      "avatarId": 1403,
+      "name": {
+        "ru": "Трибби",
+        "en": "Tribbie"
+      },
+      "cost": 4,
+      "position": "flex",
+      "bondIds": [
+        100902,
+        200102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1404": {
+      "avatarId": 1404,
+      "name": {
+        "ru": "Мидей",
+        "en": "Mydei"
+      },
+      "cost": 2,
+      "position": "flex",
+      "bondIds": [
+        100202,
+        101202,
+        200802
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1405": {
+      "avatarId": 1405,
+      "name": {
+        "ru": "Анакса",
+        "en": "Anaxa"
+      },
+      "cost": 1,
+      "position": "front",
+      "bondIds": [
+        100202,
+        200402
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1406": {
+      "avatarId": 1406,
+      "name": {
+        "ru": "Цифер",
+        "en": "Cipher"
+      },
+      "cost": 3,
+      "position": "back",
+      "bondIds": [
+        100202,
+        200302
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1407": {
+      "avatarId": 1407,
+      "name": {
+        "ru": "Кастория",
+        "en": "Castorice"
+      },
+      "cost": 3,
+      "position": "flex",
+      "bondIds": [
+        101202,
+        200602
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1408": {
+      "avatarId": 1408,
+      "name": {
+        "ru": "Фаенон",
+        "en": "Phainon"
+      },
+      "cost": 5,
+      "position": "flex",
+      "bondIds": [
+        101202
+      ],
+      "extraBondNames": [
+        {
+          "ru": "Похититель пламени",
+          "en": "Flame Reaver"
+        }
+      ],
+      "hasLocalImage": true
+    },
+    "1409": {
+      "avatarId": 1409,
+      "name": {
+        "ru": "Гиацина",
+        "en": "Hyacine"
+      },
+      "cost": 4,
+      "position": "flex",
+      "bondIds": [
+        100202,
+        200602,
+        201002
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1410": {
+      "avatarId": 1410,
+      "name": {
+        "ru": "Гисиленса",
+        "en": "Hysilens"
+      },
+      "cost": 2,
+      "position": "flex",
+      "bondIds": [
+        100202,
+        200202
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1412": {
+      "avatarId": 1412,
+      "name": {
+        "ru": "Керидра",
+        "en": "Cerydra"
+      },
+      "cost": 1,
+      "position": "back",
+      "bondIds": [
+        100902,
+        200402
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1413": {
+      "avatarId": 1413,
+      "name": {
+        "ru": "Темень",
+        "en": "Evernight"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100202,
+        101002,
+        200602
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1414": {
+      "avatarId": 1414,
+      "name": {
+        "ru": "Дань Хэн: Освободитель Пустошей",
+        "en": "Dan Heng • Permansor Terrae"
+      },
+      "cost": 5,
+      "position": "back",
+      "bondIds": [],
+      "extraBondNames": [
+        {
+          "ru": "Двойной зов дракона",
+          "en": "Twin Dragons' Call"
+        }
+      ],
+      "hasLocalImage": true
+    },
+    "1415": {
+      "avatarId": 1415,
+      "name": {
+        "ru": "Кирена",
+        "en": "Cyrene"
+      },
+      "cost": 4,
+      "position": "front",
+      "bondIds": [
+        101202,
+        200602
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1501": {
+      "avatarId": 1501,
+      "name": {
+        "ru": "Искра",
+        "en": "Sparxie"
+      },
+      "cost": 1,
+      "position": "flex",
+      "bondIds": [
+        100302,
+        101102,
+        200702
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1502": {
+      "avatarId": 1502,
+      "name": {
+        "ru": "Яо Гуан",
+        "en": "Yao Guang"
+      },
+      "cost": 3,
+      "position": "back",
+      "bondIds": [
+        100602,
+        200702
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1503": {
+      "avatarId": 1503,
+      "name": {
+        "ru": "Жемчуг",
+        "en": "Pearl"
+      },
+      "cost": 1,
+      "position": "back",
+      "bondIds": [
+        100302,
+        100602,
+        201102
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1504": {
+      "avatarId": 1504,
+      "name": {
+        "ru": "Эшвейл",
+        "en": "Ashveil"
+      },
+      "cost": 5,
+      "position": "back",
+      "bondIds": [
+        100302,
+        200102
+      ],
+      "extraBondNames": [
+        {
+          "ru": "Галактический рейнджер",
+          "en": "Galaxy Ranger"
+        }
+      ],
+      "hasLocalImage": true
+    },
+    "1505": {
+      "avatarId": 1505,
+      "name": {
+        "ru": "Эванесса",
+        "en": "Evanescia"
+      },
+      "cost": 2,
+      "position": "flex",
+      "bondIds": [
+        100302,
+        200902
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1506": {
+      "avatarId": 1506,
+      "name": {
+        "ru": "Серебряный Волк ур. 999",
+        "en": "Silver Wolf LV.999"
+      },
+      "cost": 3,
+      "position": "front",
+      "bondIds": [
+        100302,
+        100802,
+        200702
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1507": {
+      "avatarId": 1507,
+      "name": {
+        "ru": "Мортенакс Блэйд",
+        "en": "Mortenax Blade"
+      },
+      "cost": 4,
+      "position": "flex",
+      "bondIds": [
+        100302,
+        100802,
+        200302
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1510": {
+      "avatarId": 1510,
+      "name": {
+        "ru": "Химеко: Нова",
+        "en": "Himeko • Nova"
+      },
+      "cost": 4,
+      "position": "front",
+      "bondIds": [
+        100502,
+        200902
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1511": {
+      "avatarId": 1511,
+      "name": {
+        "ru": "Эон ★ Аха",
+        "en": "Aeon ★ Aha"
+      },
+      "cost": 5,
+      "costLabel": "4–5",
+      "position": "front",
+      "bondIds": [
+        200702
+      ],
+      "extraBondNames": [
+        {
+          "ru": "Владыка фантазии",
+          "en": "Master of Phantasia"
+        }
+      ],
+      "hasLocalImage": true
+    },
+    "1512": {
+      "avatarId": 1512,
+      "name": {
+        "ru": "Зарянка: Яснопея",
+        "en": "Robin • Summeretto"
+      },
+      "cost": 2,
+      "position": "flex",
+      "bondIds": [
+        100602,
+        200602,
+        200902
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "1513": {
+      "avatarId": 1513,
+      "name": {
+        "ru": "Авантюрин: Прибой",
+        "en": "Aventurine • Waveflair"
+      },
+      "cost": 4,
+      "position": "front",
+      "bondIds": [
+        100602,
+        200702
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "6042": {
+      "avatarId": 6042,
+      "name": {
+        "ru": "Пом-Пом",
+        "en": "Pom-Pom"
+      },
+      "cost": 5,
+      "position": "back",
+      "bondIds": [
+        100502
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    },
+    "8009": {
+      "avatarId": 8009,
+      "name": {
+        "ru": "Первопроходец",
+        "en": "Trailblazer"
+      },
+      "cost": 3,
+      "position": "flex",
+      "bondIds": [
+        100502,
+        100802,
+        200902
+      ],
+      "extraBondNames": [],
+      "hasLocalImage": true
+    }
+  }
+}

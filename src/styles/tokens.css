@@ -1,0 +1,81 @@
+:root {
+  color-scheme: dark;
+
+  /* Космическая палитра HSR */
+  --bg-canvas: #080c16;
+  --bg-elevated: #101727;
+  --bg-card: #131c30;
+  --bg-card-hover: #17223a;
+  --bg-surface: #1b2640;
+  --bg-input: #0d1322;
+
+  /* Границы */
+  --border-subtle: rgba(148, 163, 196, 0.14);
+  --border-default: rgba(148, 163, 196, 0.24);
+  --border-gold: rgba(230, 194, 122, 0.45);
+  --border-rank: rgba(192, 132, 252, 0.45);
+  --border-done: rgba(74, 222, 128, 0.4);
+
+  /* Текст */
+  --text-primary: #f1f5f9;
+  --text-secondary: #a5b4cf;
+  --text-muted: #7082a3;
+
+  /* Акценты */
+  --accent-gold: #e6c27a;
+  --accent-gold-strong: #f5d796;
+  --accent-gold-bg: rgba(230, 194, 122, 0.12);
+  --accent-rank: #c084fc;
+  --accent-rank-bg: rgba(192, 132, 252, 0.13);
+  --accent-done: #4ade80;
+  --accent-done-bg: rgba(74, 222, 128, 0.12);
+  --accent-warn: #fbbf24;
+  --accent-warn-bg: rgba(251, 191, 36, 0.12);
+  --accent-danger: #f87171;
+  --accent-danger-bg: rgba(248, 113, 113, 0.12);
+  --accent-school: #38bdf8;
+  --accent-school-bg: rgba(56, 189, 248, 0.12);
+  --accent-faction: #f4a261;
+  --accent-faction-bg: rgba(244, 162, 97, 0.12);
+
+  /* Цвета редкости (стоимость 1–5 монет) */
+  --cost-1: #94a3b8;
+  --cost-2: #4ade80;
+  --cost-3: #60a5fa;
+  --cost-4: #c084fc;
+  --cost-5: #fbbf24;
+
+  /* Типографика и радиусы */
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Скроллбар */
+  --scrollbar-track: #0d1322;
+  --scrollbar-thumb: #334366;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+
+  /* SVG-иконка галочки для нативного чекбокса (appearance: none) */
+  --icon-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
+}
+
+/* Фоллбэк скроллбара для браузеров без scrollbar-color */
+@supports not (scrollbar-color: auto) {
+  * {
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
